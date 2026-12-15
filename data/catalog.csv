@@ -1,0 +1,73 @@
+﻿PIM-ID;Produkt;Stil;Firmenhierarchie;Online-Pfad;Weiterer Online-Pfad;Abgeleitete Tags;Maß;cm;Ausführung A;Ausführung B;Produktbild geplant;Milieubild geplant
+COM0001;Sofa Liv;Nordic;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;210;Sand;Graphit;P001;R01
+COM0002;Sofa Nori;Japandi;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;196;Hafer;Moos;P002;R02
+COM0003;Sofa Brik;Urban;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;240;Graphit;Rost;P003;R03
+COM0004;Sofa Lotte;Landhaus;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;225;Leinenweiß;Blau;P004;R04
+COM0005;Sofa Elva;Modern;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;220;Kiesel;Petrol;P005;R05
+COM0006;Sofa Marlo;Retro;Polstermöbel / Sofas;Root / Möbel / Wohnzimmer / Sofas;;pimcat000,pimcat100,pimcat110,pimcat111;Breite;204;Cognac;Oliv;P006;R06
+COM0007;Sessel Ove;Nordic;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;;pimcat000,pimcat100,pimcat110,pimcat112;Breite;80;Wollweiß;;P007;R01
+COM0008;Sessel Yumi;Japandi;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;Root / Möbel / Schlafzimmer / Lesesessel;pimcat000,pimcat100,pimcat110,pimcat112,pimcat130,pimcat133;Breite;76;Natur;;P008;R02
+COM0009;Sessel Finn;Urban;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;;pimcat000,pimcat100,pimcat110,pimcat112;Breite;90;Rost;;P009;R03
+COM0010;Sessel Matti;Landhaus;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;Root / Möbel / Schlafzimmer / Lesesessel;pimcat000,pimcat100,pimcat110,pimcat112,pimcat130,pimcat133;Breite;84;Salbei;;P010;R04
+COM0011;Sessel Nora;Modern;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;;pimcat000,pimcat100,pimcat110,pimcat112;Breite;78;Taupe;;P011;R05
+COM0012;Sessel Juno;Retro;Polstermöbel / Sessel;Root / Möbel / Wohnzimmer / Sessel;Root / Möbel / Schlafzimmer / Lesesessel;pimcat000,pimcat100,pimcat110,pimcat112,pimcat130,pimcat133;Breite;82;Oliv;;P012;R06
+COM0013;Couchtisch Alva;Nordic;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;100;Esche;;P013;R01
+COM0014;Couchtisch Rei;Japandi;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;90;Eiche;;P014;R02
+COM0015;Couchtisch Canto;Urban;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;115;Stahl;;P015;R03
+COM0016;Couchtisch Kaja;Landhaus;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;106;Kiefer;;P016;R04
+COM0017;Couchtisch Riva;Modern;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;120;Travertin;;P017;R05
+COM0018;Couchtisch Tito;Retro;Tische / Beistelltische;Root / Möbel / Wohnzimmer / Couchtische;;pimcat000,pimcat100,pimcat110,pimcat113;Länge;95;Nussbaum;;P018;R06
+COM0019;Stehleuchte Lin;Nordic;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;148;Weiß;;P019;R01
+COM0020;Stehleuchte Miko;Japandi;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;135;Papier;;P020;R02
+COM0021;Stehleuchte Nero;Urban;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;158;Schwarz;;P021;R03
+COM0022;Stehleuchte Flora;Landhaus;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;145;Leinen;;P022;R04
+COM0023;Stehleuchte Edda;Modern;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;162;Chrom;;P023;R05
+COM0024;Stehleuchte Lumo;Retro;Leuchten / Boden;Root / Leuchten / Stehleuchten;;pimcat000,pimcat200,pimcat210;Höhe;150;Messing;;P024;R06
+COM0025;Esstisch Taro;Nordic;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;180;Eiche;;P025;R07
+COM0026;Esstisch Sora;Japandi;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;160;Esche;;P026;R08
+COM0027;Esstisch Vigo;Urban;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;210;Stahl und Holz;;P027;R09
+COM0028;Esstisch Marta;Landhaus;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;200;Kiefer;;P028;R10
+COM0029;Esstisch Rune;Modern;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;220;Keramik;;P029;R11
+COM0030;Esstisch Carlo;Retro;Tische / Esstische;Root / Möbel / Esszimmer / Esstische;;pimcat000,pimcat100,pimcat120,pimcat121;Länge;170;Nussbaum;;P030;R12
+COM0031;Esszimmerstuhl Lina;Nordic;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;47;Eiche natur;Schwarz;P031;R07
+COM0032;Esszimmerstuhl Aki;Japandi;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;49;Natur;Oliv;P032;R08
+COM0033;Esszimmerstuhl Amos;Urban;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;51;Graphit;Tabak;P033;R09
+COM0034;Esszimmerstuhl Frida;Landhaus;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;46;Weiß;Salbei;P034;R10
+COM0035;Esszimmerstuhl Nova;Modern;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;48;Sand;Petrol;P035;R11
+COM0036;Esszimmerstuhl Theo;Retro;Sitzmöbel / Stühle;Root / Möbel / Esszimmer / Esszimmerstühle;;pimcat000,pimcat100,pimcat120,pimcat122;Breite;52;Cognac;Senf;P036;R12
+COM0037;Sideboard Sven;Nordic;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;Root / Möbel / Wohnzimmer / Sideboards;pimcat000,pimcat100,pimcat120,pimcat123,pimcat110,pimcat114;Breite;160;Eiche;;P037;R07
+COM0038;Sideboard Kumo;Japandi;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;;pimcat000,pimcat100,pimcat120,pimcat123;Breite;140;Esche;;P038;R08
+COM0039;Sideboard Arlo;Urban;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;Root / Möbel / Wohnzimmer / Sideboards;pimcat000,pimcat100,pimcat120,pimcat123,pimcat110,pimcat114;Breite;180;Schwarz;;P039;R09
+COM0040;Sideboard Hilda;Landhaus;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;;pimcat000,pimcat100,pimcat120,pimcat123;Breite;170;Creme;;P040;R10
+COM0041;Sideboard Neve;Modern;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;Root / Möbel / Wohnzimmer / Sideboards;pimcat000,pimcat100,pimcat120,pimcat123,pimcat110,pimcat114;Breite;200;Kiesel;;P041;R11
+COM0042;Sideboard Mio;Retro;Kastenmöbel / Sideboards;Root / Möbel / Esszimmer / Sideboards;;pimcat000,pimcat100,pimcat120,pimcat123;Breite;150;Nussbaum;;P042;R12
+COM0043;Pendelleuchte Halo;Nordic;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;45;Opalglas;;P043;R07
+COM0044;Pendelleuchte Raku;Japandi;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;60;Papier;;P044;R08
+COM0045;Pendelleuchte Elio;Urban;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;42;Schwarz;;P045;R09
+COM0046;Pendelleuchte Alma;Landhaus;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;48;Keramik;;P046;R10
+COM0047;Pendelleuchte Luna;Modern;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;55;Weiß;;P047;R11
+COM0048;Pendelleuchte Pip;Retro;Leuchten / Decke;Root / Leuchten / Pendelleuchten;;pimcat000,pimcat200,pimcat220;Durchmesser;38;Bernstein;;P048;R12
+COM0049;Bett Ivar;Nordic;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;160;Eiche;Weiß;P049;R13
+COM0050;Bett Hana;Japandi;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;140;Esche;Eiche;P050;R14
+COM0051;Bett Oskar;Urban;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;180;Graphit;Grau;P051;R15
+COM0052;Bett Greta;Landhaus;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;160;Kiefer;Weiß;P052;R16
+COM0053;Bett Noa;Modern;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;180;Beige;Salbei;P053;R17
+COM0054;Bett Bruno;Retro;Schlafmöbel / Betten;Root / Möbel / Schlafzimmer / Betten;;pimcat000,pimcat100,pimcat130,pimcat131;Liegebreite;140;Nussbaum;Eiche;P054;R18
+COM0055;Nachttisch Ida;Nordic;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;42;Eiche;;P055;R13
+COM0056;Nachttisch Sumi;Japandi;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;36;Esche;;P056;R14
+COM0057;Nachttisch Otis;Urban;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;45;Graphit;;P057;R15
+COM0058;Nachttisch Ida-Marie;Landhaus;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;48;Weiß;;P058;R16
+COM0059;Nachttisch Liva;Modern;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;50;Sand;;P059;R17
+COM0060;Nachttisch Rio;Retro;Kastenmöbel / Kleinmöbel;Root / Möbel / Schlafzimmer / Nachttische;;pimcat000,pimcat100,pimcat130,pimcat132;Breite;40;Nussbaum;;P060;R18
+COM0061;Schreibtisch Nils;Nordic;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;120;Eiche;;P061;R13
+COM0062;Schreibtisch Ken;Japandi;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;110;Esche;;P062;R14
+COM0063;Schreibtisch Falk;Urban;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;150;Schwarz;;P063;R15
+COM0064;Schreibtisch Anni;Landhaus;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;130;Kiefer;;P064;R16
+COM0065;Schreibtisch Vela;Modern;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;160;Weiß;;P065;R17
+COM0066;Schreibtisch Hugo;Retro;Tische / Arbeitstische;Root / Möbel / Homeoffice / Schreibtische;;pimcat000,pimcat100,pimcat140,pimcat141;Breite;115;Nussbaum;;P066;R18
+COM0067;Bürostuhl Eli;Nordic;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;57;Grau;Graphit;P067;R13
+COM0068;Bürostuhl Enso;Japandi;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;56;Beige;Schwarz;P068;R14
+COM0069;Bürostuhl Alex;Urban;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;65;Schwarz;Grau;P069;R15
+COM0070;Bürostuhl Klara;Landhaus;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;58;Sand;Blau;P070;R16
+COM0071;Bürostuhl Lio;Modern;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;61;Grau;Petrol;P071;R17
+COM0072;Bürostuhl Fred;Retro;Sitzmöbel / Drehstühle;Root / Möbel / Homeoffice / Bürostühle;;pimcat000,pimcat100,pimcat140,pimcat142;Breite;60;Cognac;Oliv;P072;R18

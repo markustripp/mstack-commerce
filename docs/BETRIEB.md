@@ -1,0 +1,38 @@
+# Commerce betreiben
+
+## Installation
+
+Die öffentliche Website liegt im Vercel-Projekt `commerce-shopify` unter `apps/shopify`. Sie benötigt `STOREFRONT_KEY`, `PIM_SECRET` und `CMS_SECRET`. Für die lokale Entwicklung diese Werte für den Prozess bereitstellen und in der App `pnpm install --frozen-lockfile` und `pnpm dev` ausführen. Die App verwendet die veröffentlichten Demo-Daten.
+
+Der Uncloud-Kontext heißt `commerce`. Auf der ARM64-VM laufen sechs Dienste mit eigenen Volumes. Die Versionen stehen in [compose.yaml](../compose.yaml). Auth und Hub verwenden lokal gebaute Images aus den Stammprojekten. Das CMS-Image ist auf einen Commit festgelegt. Die Dienste greifen auf kein Volume des Entwicklungsservers zu.
+
+Die Zugangsdaten gehören ausschließlich in die Laufzeitumgebung. Die Variablennamen für Uncloud stehen in der Compose-Datei. Der Store-Client erhält niemals den Admin-Schlüssel. Die Shopify-App-Konfiguration liegt in [shopify.app.toml](../shopify/shopify.app.toml).
+
+## Änderungen
+
+1. In der betroffenen Rust-App `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` und `cargo test` ausführen. Die PIM-Oberfläche zusätzlich in `apps/pim/web` mit `npm ci`, `npm run lint` und `npm run build` prüfen. Den Shop mit `pnpm lint`, `pnpm typecheck` und `pnpm build` prüfen.
+2. Bei einer Backend-Änderung den einzelnen Dienst als neues ARM64-Image bauen, auf den Commerce-Host übertragen und die Version im Compose-File setzen. Vor dem Austausch einen Snapshot anlegen. Den betroffenen Dienst mit `uc -c commerce stop commerce-pim` anhalten und mit `uc -c commerce deploy --no-build -y commerce-pim` aktualisieren. Den Namen für andere Dienste anpassen. Pro lokaler Datenbank darf nur eine Instanz schreiben.
+3. Vom Repository aus `node scripts/smoke.mjs` ausführen. Mit gesetztem `STOREFRONT_KEY` werden alle 21 Collections gegen die Ausgangsdaten geprüft. Mit beiden Hook-Schlüsseln werden auch gültige und manipulierte Anfragen getestet. Das leert die Demo-Caches.
+4. Auf dem Host prüft `sh scripts/isolated/run.sh` den Zugriff mit einer eigenen Wegwerfdatenbank. Der Container hat nur Loopback. Er verwendet die laufenden Binärversionen und die öffentlichen Beispieldaten. Es werden keine echten Anmeldelinks verschickt.
+
+## Ersteinrichtung
+
+`python3 scripts/catalog.py` erzeugt aus der CSV die Produkt-, Preis-, Menü- und Bestandsdaten. `python3 scripts/seed.py` erzeugt den Hub-Katalog, die Rollenpakete und die Headcode-Startseite. `sh scripts/bootstrap.sh` initialisiert Hub und CMS auf dem Host bei gestoppten Diensten. Das Schema und die Startseite müssen zur Storefront passen.
+
+Vor dem ersten PIM-Import die Bilder veröffentlichen, die ID-Definition in Shopify anlegen und die Zielpublikation prüfen. `commerce-pim launch-catalog` im einmaligen Container mit dem PIM-Volume ausführen. Beim nächsten Start verarbeitet der Worker die Freigaben. Spätere Änderungen über MCP ausführen. Das Kontrollprodukt ist separat und hat kein PIM-Tag.
+
+## Sicherung
+
+Alle sechs Datenbanken erstellen lokal alle sechs Stunden einen Snapshot mit 48 Ständen. Für die Wiederherstellung den betroffenen Dienst stoppen, das bisherige Volume aufbewahren und die ausgewählte Datenbankdatei in ein leeres Volume kopieren. Der Dateiname lautet `auth.db`, `hub.db`, `headcode.db` oder für die drei Fachanwendungen `app.db`. Eigentümer und Berechtigungen des Dienstes übernehmen. Keine Transaktionsdateien des alten Standes mitkopieren. Den Dienst zuerst isoliert starten, die Datensätze prüfen und dann das Volume umstellen.
+
+Die lokalen Kopien gehen bei einem vollständigen Serververlust mit verloren. Fotos des Demo-Sortiments liegen im Repository. Später ins CMS hochgeladene Medien benötigen eine separate Dateisicherung. Das Verzeichnis `/data/media` ist im Datenbank-Snapshot nicht enthalten.
+
+## Abnahme am 15. Dezember 2026
+
+- Alle 72 freigegebenen Produkte und 96 Varianten waren in der Storefront kaufbar. Die 21 Collections stimmten mit den PIM-Zuordnungen überein. Das externe Shopify-MCP fand Lina über das offizielle UCP-Beispielprofil.
+- Bei wiederholter Freigabe blieben die Shopify-IDs, ein manuell geänderter Preis und ein zusätzliches Tag erhalten. Nach dem Zurückziehen war Lina bei der ersten Kontrolle nach sechs Sekunden verschwunden.
+- Im isolierten Test waren Hub, PIM und Headcode für dieselbe Identität erreichbar. Ein Leser konnte nicht freigeben. Ohne Milieubild scheiterte auch der Admin. Eine eigene CMS-Einladung war erforderlich. Der Entwurf blieb bis zur Veröffentlichung getrennt.
+- Die erste simulierte Hook-Zustellung antwortete mit HTTP 503. Die zweite gelang. Die Vercel-Route akzeptierte beide gültigen Signaturen und lehnte manipulierte Nachrichten ab.
+- Bestellung #1001 wurde über die Admin API ohne Transaktion erzeugt. Bestellung #1002 kam aus dem Checkout. Bogus lehnte den ersten Versuch ab und bestätigte den zweiten. Ein vollständiger Abgleich aus einer leeren Datenbank ergab vier bestellte und zwei als bezahlt markierte Stück der SKU `COM0031-B`.
+- Storno, Erstattung, doppelte Zustellung, Ablauf von Reservierungen und Konkurrenz um das letzte Stück sind automatisierte Tests. Die Anbindung einer echten Filialkasse bleibt offen.
+- Der Neustart aller sechs Dienste und das Einlesen aller sechs Datenbankkopien wurden geprüft. Es gibt keine kostenpflichtige Zusatzsicherung.

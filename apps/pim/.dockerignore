@@ -1,0 +1,6 @@
+target
+data
+web/dist
+web/node_modules
+.env*
+.git

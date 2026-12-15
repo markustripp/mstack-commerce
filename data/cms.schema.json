@@ -1,0 +1,169 @@
+{
+  "sections": {
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "eyebrow",
+        "headline",
+        "text",
+        "image",
+        "category",
+        "action"
+      ],
+      "fieldOrder": [
+        "eyebrow",
+        "headline",
+        "text",
+        "image",
+        "category",
+        "action"
+      ]
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "eyebrow",
+        "headline",
+        "text",
+        "product",
+        "image"
+      ],
+      "fieldOrder": [
+        "eyebrow",
+        "headline",
+        "text",
+        "product",
+        "image"
+      ]
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "eyebrow",
+        "headline",
+        "image",
+        "category"
+      ],
+      "fieldOrder": [
+        "eyebrow",
+        "headline",
+        "image",
+        "category"
+      ]
+    }
+  },
+  "globals": [
+    {
+      "slug": "home",
+      "path": "/",
+      "description": "Shop homepage",
+      "sections": [
+        "hero",
+        "campaign",
+        "room"
+      ],
+      "defaults": [
+        {
+          "name": "hero",
+          "data": {
+            "eyebrow": "Kollektion 01  /  Nordic",
+            "headline": "Zeit für lange Abende.",
+            "text": "Helles Holz, sanfte Formen und vier Stücke für einen Tisch, an dem man gerne bleibt.",
+            "image": "R07",
+            "category": "pimcat120",
+            "action": "Esszimmer entdecken"
+          }
+        },
+        {
+          "name": "campaign",
+          "data": {
+            "eyebrow": "Im Fokus",
+            "headline": "Ein Platz für Lina.",
+            "text": "Vom ersten Kaffee bis zum letzten Glas. Entdecke den Esszimmerstuhl in Eiche natur und Schwarz.",
+            "product": "COM0031",
+            "image": "P031"
+          }
+        },
+        {
+          "name": "room",
+          "data": {
+            "eyebrow": "Wohnideen",
+            "headline": "Das Wohnzimmer",
+            "image": "R01",
+            "category": "pimcat110"
+          }
+        }
+      ]
+    }
+  ],
+  "collections": []
+}

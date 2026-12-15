@@ -1,0 +1,189 @@
+{
+  "apps": [
+    {
+      "slug": "commerce-pim",
+      "name": "Product Information",
+      "tagline": "Check product readiness, online placement, approval and Shopify publication.",
+      "kind": "mcp",
+      "url": "https://commerce-pim.headcodecms.com",
+      "health_url": "https://commerce-pim.headcodecms.com/health",
+      "mcp_resource": "https://commerce-pim.headcodecms.com/mcp",
+      "roles": [
+        "viewer",
+        "editor",
+        "admin"
+      ],
+      "tags": [
+        "Commerce"
+      ],
+      "usage_md": "Check product readiness, online placement, approval and Shopify publication."
+    },
+    {
+      "slug": "commerce-cms",
+      "name": "Headcode CMS",
+      "tagline": "Prepare and preview editorial content. Redeem a separate CMS invite.",
+      "kind": "mcp",
+      "url": "https://commerce-cms.headcodecms.com/admin",
+      "health_url": "https://commerce-cms.headcodecms.com/health",
+      "mcp_resource": "https://commerce-cms.headcodecms.com/mcp",
+      "roles": [
+        "viewer",
+        "editor",
+        "admin"
+      ],
+      "tags": [
+        "Commerce"
+      ],
+      "usage_md": "Prepare and preview editorial content. Redeem a separate CMS invite."
+    },
+    {
+      "slug": "commerce-order",
+      "name": "Order Analytics",
+      "tagline": "Count sold quantities by SKU. Reconcile missed order events.",
+      "kind": "mcp",
+      "url": "https://commerce-order.headcodecms.com",
+      "health_url": "https://commerce-order.headcodecms.com/health",
+      "mcp_resource": "https://commerce-order.headcodecms.com/mcp",
+      "roles": [
+        "viewer",
+        "editor",
+        "admin"
+      ],
+      "tags": [
+        "Commerce"
+      ],
+      "usage_md": "Count sold quantities by SKU. Reconcile missed order events."
+    },
+    {
+      "slug": "commerce-inventory",
+      "name": "Inventory",
+      "tagline": "Check stock in Salzburg and Vienna. Test reservations separately from checkout.",
+      "kind": "mcp",
+      "url": "https://commerce-inventory.headcodecms.com",
+      "health_url": "https://commerce-inventory.headcodecms.com/health",
+      "mcp_resource": "https://commerce-inventory.headcodecms.com/mcp",
+      "roles": [
+        "viewer",
+        "editor",
+        "admin"
+      ],
+      "tags": [
+        "Commerce"
+      ],
+      "usage_md": "Check stock in Salzburg and Vienna. Test reservations separately from checkout."
+    },
+    {
+      "slug": "commerce-shopify",
+      "kind": "webapp",
+      "name": "Storefront",
+      "tagline": "Browse the furniture collection.",
+      "url": "https://commerce.headcodecms.com",
+      "roles": [
+        "viewer"
+      ]
+    },
+    {
+      "slug": "shopify-dev",
+      "kind": "external-mcp",
+      "name": "Shopify Dev MCP",
+      "tagline": "External service. Shopify permissions apply independently.",
+      "url": "https://shopify.dev/docs/api/ai-toolkit",
+      "roles": [
+        "external"
+      ]
+    },
+    {
+      "slug": "shopify-admin",
+      "kind": "external-mcp",
+      "name": "Shopify MCP",
+      "tagline": "External service. Shopify permissions apply independently.",
+      "url": "https://mcp.shopify.com",
+      "roles": [
+        "external"
+      ]
+    },
+    {
+      "slug": "shopify-catalog",
+      "kind": "external-mcp",
+      "name": "Shopify Storefront Catalog",
+      "url": "https://shopify.dev/docs/agents/catalog/storefront-catalog",
+      "mcp_resource": "https://mstack-commerce.myshopify.com/api/ucp/mcp",
+      "tagline": "Find products in the demo store using Shopify Catalog MCP.",
+      "usage_md": "Use search_catalog with your UCP agent profile. Search for Lina and compare the SKUs with pim_catalog. See scripts/catalog-mcp.mjs.",
+      "roles": [
+        "external"
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "slug": "commerce-viewer",
+      "name": "Commerce Viewer",
+      "description": "Read the assortment and check availability.",
+      "apps": [
+        {
+          "app_slug": "commerce-pim",
+          "role": "viewer"
+        },
+        {
+          "app_slug": "commerce-cms",
+          "role": "viewer"
+        },
+        {
+          "app_slug": "commerce-order",
+          "role": "viewer"
+        },
+        {
+          "app_slug": "commerce-inventory",
+          "role": "viewer"
+        }
+      ]
+    },
+    {
+      "slug": "commerce-editor",
+      "name": "Commerce Editor",
+      "description": "Edit product data and prepare a campaign.",
+      "apps": [
+        {
+          "app_slug": "commerce-pim",
+          "role": "editor"
+        },
+        {
+          "app_slug": "commerce-cms",
+          "role": "editor"
+        },
+        {
+          "app_slug": "commerce-order",
+          "role": "editor"
+        },
+        {
+          "app_slug": "commerce-inventory",
+          "role": "editor"
+        }
+      ]
+    },
+    {
+      "slug": "commerce-admin",
+      "name": "Commerce Admin",
+      "description": "Approve products, publish navigation and reconcile orders.",
+      "apps": [
+        {
+          "app_slug": "commerce-pim",
+          "role": "admin"
+        },
+        {
+          "app_slug": "commerce-cms",
+          "role": "admin"
+        },
+        {
+          "app_slug": "commerce-order",
+          "role": "admin"
+        },
+        {
+          "app_slug": "commerce-inventory",
+          "role": "admin"
+        }
+      ]
+    }
+  ]
+}

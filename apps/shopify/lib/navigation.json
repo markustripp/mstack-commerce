@@ -1,0 +1,107 @@
+[
+  {
+    "id": "pimcat000",
+    "label": "Root",
+    "parent": null
+  },
+  {
+    "id": "pimcat100",
+    "label": "Möbel",
+    "parent": "pimcat000"
+  },
+  {
+    "id": "pimcat110",
+    "label": "Wohnzimmer",
+    "parent": "pimcat100"
+  },
+  {
+    "id": "pimcat111",
+    "label": "Sofas",
+    "parent": "pimcat110"
+  },
+  {
+    "id": "pimcat112",
+    "label": "Sessel",
+    "parent": "pimcat110"
+  },
+  {
+    "id": "pimcat133",
+    "label": "Lesesessel",
+    "parent": "pimcat130"
+  },
+  {
+    "id": "pimcat113",
+    "label": "Couchtische",
+    "parent": "pimcat110"
+  },
+  {
+    "id": "pimcat200",
+    "label": "Leuchten",
+    "parent": "pimcat000"
+  },
+  {
+    "id": "pimcat210",
+    "label": "Stehleuchten",
+    "parent": "pimcat200"
+  },
+  {
+    "id": "pimcat120",
+    "label": "Esszimmer",
+    "parent": "pimcat100"
+  },
+  {
+    "id": "pimcat121",
+    "label": "Esstische",
+    "parent": "pimcat120"
+  },
+  {
+    "id": "pimcat122",
+    "label": "Esszimmerstühle",
+    "parent": "pimcat120"
+  },
+  {
+    "id": "pimcat123",
+    "label": "Sideboards",
+    "parent": "pimcat120"
+  },
+  {
+    "id": "pimcat114",
+    "label": "Sideboards",
+    "parent": "pimcat110"
+  },
+  {
+    "id": "pimcat220",
+    "label": "Pendelleuchten",
+    "parent": "pimcat200"
+  },
+  {
+    "id": "pimcat130",
+    "label": "Schlafzimmer",
+    "parent": "pimcat100"
+  },
+  {
+    "id": "pimcat131",
+    "label": "Betten",
+    "parent": "pimcat130"
+  },
+  {
+    "id": "pimcat132",
+    "label": "Nachttische",
+    "parent": "pimcat130"
+  },
+  {
+    "id": "pimcat140",
+    "label": "Homeoffice",
+    "parent": "pimcat100"
+  },
+  {
+    "id": "pimcat141",
+    "label": "Schreibtische",
+    "parent": "pimcat140"
+  },
+  {
+    "id": "pimcat142",
+    "label": "Bürostühle",
+    "parent": "pimcat140"
+  }
+]

@@ -1,0 +1,17 @@
+client_id = "bb09aca1ac0a36b60c7413fbf9b81861"
+name = "mstack-commerce"
+application_url = "https://commerce-pim.headcodecms.com/"
+embedded = false
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["orders/create", "orders/updated", "orders/paid", "orders/cancelled", "refunds/create"]
+uri = "https://commerce-order.headcodecms.com/webhooks/shopify"
+
+[access_scopes]
+scopes = "read_orders,write_products,write_publications,unauthenticated_read_product_listings,unauthenticated_read_product_tags,unauthenticated_write_checkouts"
+
+[auth]
+redirect_urls = ["https://commerce-pim.headcodecms.com/auth/callback"]

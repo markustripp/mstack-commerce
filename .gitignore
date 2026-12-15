@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+!.env.example
+target
+dist
+*.db*
+*.log
+*.tsbuildinfo
+.vercel
+.shopify
+.DS_Store
+.cache
+*.pem
+next-env.d.ts

@@ -1,0 +1,8 @@
+*
+!apps
+!apps/shopify
+!apps/shopify/**
+apps/shopify/.next
+apps/shopify/node_modules
+apps/shopify/.env*
+apps/shopify/*.tsbuildinfo

@@ -1,0 +1,88 @@
+x-common: &common
+  HOST: 0.0.0.0
+  PORT: "3080"
+  MSTACK_DATA_DIR: /data
+  MSTACK_SESSION_MODE: stateless
+  AUTH_ISSUERS: https://commerce-auth.headcodecms.com/api/auth
+
+services:
+  commerce-auth:
+    image: mstack-auth:demo-20261214-d9ba03f3
+    restart: unless-stopped
+    volumes: [commerce_auth_data:/data]
+    environment:
+      AUTH_URL: https://commerce-auth.headcodecms.com
+      AUTH_BRAND: Commerce
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      MSTACK_HUB_URL: https://commerce-hub.headcodecms.com
+      MSTACK_HUB_SECRET: ${MSTACK_HUB_SECRET:?}
+      MCP_RESOURCES: https://commerce-hub.headcodecms.com/mcp,https://commerce-cms.headcodecms.com/mcp,https://commerce-pim.headcodecms.com/mcp,https://commerce-order.headcodecms.com/mcp,https://commerce-inventory.headcodecms.com/mcp
+      RESEND_API_KEY: ${RESEND_API_KEY:?}
+      EMAIL_FROM: Commerce <no-reply@headcodecms.com>
+    x-ports: ["commerce-auth.headcodecms.com:3081/https"]
+
+  commerce-hub:
+    image: mstack-hub:demo-20261214-2516b59c
+    restart: unless-stopped
+    volumes: [commerce_hub_data:/data]
+    environment:
+      <<: *common
+      MSTACK_URL: https://commerce-hub.headcodecms.com
+      MSTACK_WEB_DIR: /app/web
+      MSTACK_HUB_ORG_NAME: Commerce
+      MSTACK_HUB_SECRET: ${MSTACK_HUB_SECRET:?}
+    x-ports: ["commerce-hub.headcodecms.com:3080/https"]
+
+  commerce-cms:
+    image: ghcr.io/headcodecms/headcode:6812a0a37167d620e7eb930b7c8a9337228cb58b
+    restart: unless-stopped
+    volumes: [commerce_cms_data:/data]
+    environment:
+      <<: *common
+      HEADCODE_URL: https://commerce-cms.headcodecms.com
+      SITE_URL: https://commerce.headcodecms.com
+      HEADCODE_REVALIDATE_URL: https://commerce.headcodecms.com/api/revalidate
+      HEADCODE_REVALIDATE_SECRET: ${CMS_SECRET:?}
+    x-ports: ["commerce-cms.headcodecms.com:3080/https"]
+
+  commerce-pim:
+    image: commerce-pim:${PIM_VERSION:-3}
+    restart: unless-stopped
+    volumes: [commerce_pim_data:/data]
+    environment:
+      <<: *common
+      MSTACK_URL: https://commerce-pim.headcodecms.com
+      MSTACK_EVENT_URL: https://commerce.headcodecms.com/api/revalidate
+      MSTACK_EVENT_SECRET: ${PIM_SECRET:?}
+      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY:?}
+      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET:?}
+      STOREFRONT_KEY: ${STOREFRONT_KEY:?}
+    x-ports: ["commerce-pim.headcodecms.com:3080/https"]
+
+  commerce-inventory:
+    image: commerce-inventory:${INVENTORY_VERSION:-2}
+    restart: unless-stopped
+    volumes: [commerce_inventory_data:/data]
+    environment:
+      <<: *common
+      MSTACK_URL: https://commerce-inventory.headcodecms.com
+    x-ports: ["commerce-inventory.headcodecms.com:3080/https"]
+
+  commerce-order:
+    image: commerce-order:${ORDER_VERSION:-2}
+    restart: unless-stopped
+    volumes: [commerce_order_data:/data]
+    environment:
+      <<: *common
+      MSTACK_URL: https://commerce-order.headcodecms.com
+      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY:?}
+      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET:?}
+    x-ports: ["commerce-order.headcodecms.com:3080/https"]
+
+volumes:
+  commerce_auth_data:
+  commerce_hub_data:
+  commerce_cms_data:
+  commerce_pim_data:
+  commerce_inventory_data:
+  commerce_order_data:

@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "home",
+    "sections": [
+      {
+        "name": "hero",
+        "data": {
+          "eyebrow": "Kollektion 01  /  Nordic",
+          "headline": "Zeit für lange Abende.",
+          "text": "Helles Holz, sanfte Formen und vier Stücke für einen Tisch, an dem man gerne bleibt.",
+          "image": "R07",
+          "category": "pimcat120",
+          "action": "Esszimmer entdecken"
+        }
+      },
+      {
+        "name": "campaign",
+        "data": {
+          "eyebrow": "Im Fokus",
+          "headline": "Ein Platz für Lina.",
+          "text": "Vom ersten Kaffee bis zum letzten Glas. Entdecke den Esszimmerstuhl in Eiche natur und Schwarz.",
+          "product": "COM0031",
+          "image": "P031"
+        }
+      },
+      {
+        "name": "room",
+        "data": {
+          "eyebrow": "Wohnideen",
+          "headline": "Das Wohnzimmer",
+          "image": "R01",
+          "category": "pimcat110"
+        }
+      }
+    ]
+  }
+]

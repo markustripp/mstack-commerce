@@ -1,0 +1,482 @@
+[
+  {
+    "sku": "COM0001-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0001-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0002-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0002-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0003-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0003-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0004-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0004-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0005-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0005-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0006-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0006-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0007-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0008-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0009-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0010-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0011-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0012-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0013-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0014-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0015-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0016-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0017-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0018-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0019-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0020-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0021-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0022-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0023-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0024-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0025-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0026-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0027-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0028-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0029-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0030-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0031-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0031-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0032-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0032-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0033-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0033-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0034-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0034-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0035-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0035-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0036-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0036-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0037-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0038-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0039-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0040-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0041-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0042-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0043-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0044-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0045-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0046-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0047-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0048-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0049-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0049-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0050-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0050-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0051-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0051-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0052-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0052-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0053-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0053-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0054-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0054-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0055-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0056-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0057-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0058-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0059-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0060-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0061-A",
+    "salzburg": 4,
+    "wien": 3
+  },
+  {
+    "sku": "COM0062-A",
+    "salzburg": 5,
+    "wien": 4
+  },
+  {
+    "sku": "COM0063-A",
+    "salzburg": 6,
+    "wien": 5
+  },
+  {
+    "sku": "COM0064-A",
+    "salzburg": 7,
+    "wien": 3
+  },
+  {
+    "sku": "COM0065-A",
+    "salzburg": 4,
+    "wien": 4
+  },
+  {
+    "sku": "COM0066-A",
+    "salzburg": 5,
+    "wien": 5
+  },
+  {
+    "sku": "COM0067-A",
+    "salzburg": 6,
+    "wien": 3
+  },
+  {
+    "sku": "COM0067-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0068-A",
+    "salzburg": 7,
+    "wien": 4
+  },
+  {
+    "sku": "COM0068-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0069-A",
+    "salzburg": 4,
+    "wien": 5
+  },
+  {
+    "sku": "COM0069-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0070-A",
+    "salzburg": 5,
+    "wien": 3
+  },
+  {
+    "sku": "COM0070-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0071-A",
+    "salzburg": 6,
+    "wien": 4
+  },
+  {
+    "sku": "COM0071-B",
+    "salzburg": 1,
+    "wien": 1
+  },
+  {
+    "sku": "COM0072-A",
+    "salzburg": 7,
+    "wien": 5
+  },
+  {
+    "sku": "COM0072-B",
+    "salzburg": 1,
+    "wien": 1
+  }
+]

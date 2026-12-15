@@ -1,0 +1,1677 @@
+{
+  "tree": [
+    {
+      "id": "pimcat000",
+      "label": "Root",
+      "parent": null
+    },
+    {
+      "id": "pimcat100",
+      "label": "Möbel",
+      "parent": "pimcat000"
+    },
+    {
+      "id": "pimcat110",
+      "label": "Wohnzimmer",
+      "parent": "pimcat100"
+    },
+    {
+      "id": "pimcat111",
+      "label": "Sofas",
+      "parent": "pimcat110"
+    },
+    {
+      "id": "pimcat112",
+      "label": "Sessel",
+      "parent": "pimcat110"
+    },
+    {
+      "id": "pimcat133",
+      "label": "Lesesessel",
+      "parent": "pimcat130"
+    },
+    {
+      "id": "pimcat113",
+      "label": "Couchtische",
+      "parent": "pimcat110"
+    },
+    {
+      "id": "pimcat200",
+      "label": "Leuchten",
+      "parent": "pimcat000"
+    },
+    {
+      "id": "pimcat210",
+      "label": "Stehleuchten",
+      "parent": "pimcat200"
+    },
+    {
+      "id": "pimcat120",
+      "label": "Esszimmer",
+      "parent": "pimcat100"
+    },
+    {
+      "id": "pimcat121",
+      "label": "Esstische",
+      "parent": "pimcat120"
+    },
+    {
+      "id": "pimcat122",
+      "label": "Esszimmerstühle",
+      "parent": "pimcat120"
+    },
+    {
+      "id": "pimcat123",
+      "label": "Sideboards",
+      "parent": "pimcat120"
+    },
+    {
+      "id": "pimcat114",
+      "label": "Sideboards",
+      "parent": "pimcat110"
+    },
+    {
+      "id": "pimcat220",
+      "label": "Pendelleuchten",
+      "parent": "pimcat200"
+    },
+    {
+      "id": "pimcat130",
+      "label": "Schlafzimmer",
+      "parent": "pimcat100"
+    },
+    {
+      "id": "pimcat131",
+      "label": "Betten",
+      "parent": "pimcat130"
+    },
+    {
+      "id": "pimcat132",
+      "label": "Nachttische",
+      "parent": "pimcat130"
+    },
+    {
+      "id": "pimcat140",
+      "label": "Homeoffice",
+      "parent": "pimcat100"
+    },
+    {
+      "id": "pimcat141",
+      "label": "Schreibtische",
+      "parent": "pimcat140"
+    },
+    {
+      "id": "pimcat142",
+      "label": "Bürostühle",
+      "parent": "pimcat140"
+    }
+  ],
+  "products": [
+    {
+      "id": "COM0001",
+      "title": "Sofa Liv",
+      "style": "Nordic",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 210 cm",
+      "material": "Eiche",
+      "room": "R01",
+      "variants": [
+        {
+          "sku": "COM0001-A",
+          "option": "Sand",
+          "image": "P001"
+        },
+        {
+          "sku": "COM0001-B",
+          "option": "Graphit",
+          "image": "P001b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0002",
+      "title": "Sofa Nori",
+      "style": "Japandi",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 196 cm",
+      "material": "Esche",
+      "room": "R02",
+      "variants": [
+        {
+          "sku": "COM0002-A",
+          "option": "Hafer",
+          "image": "P002"
+        },
+        {
+          "sku": "COM0002-B",
+          "option": "Moos",
+          "image": "P002b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0003",
+      "title": "Sofa Brik",
+      "style": "Urban",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 240 cm",
+      "material": "Stahl",
+      "room": "R03",
+      "variants": [
+        {
+          "sku": "COM0003-A",
+          "option": "Graphit",
+          "image": "P003"
+        },
+        {
+          "sku": "COM0003-B",
+          "option": "Rost",
+          "image": "P003b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0004",
+      "title": "Sofa Lotte",
+      "style": "Landhaus",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 225 cm",
+      "material": "Kiefer",
+      "room": "R04",
+      "variants": [
+        {
+          "sku": "COM0004-A",
+          "option": "Leinenweiß",
+          "image": "P004"
+        },
+        {
+          "sku": "COM0004-B",
+          "option": "Blau",
+          "image": "P004b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0005",
+      "title": "Sofa Elva",
+      "style": "Modern",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 220 cm",
+      "material": "Nussbaum",
+      "room": "R05",
+      "variants": [
+        {
+          "sku": "COM0005-A",
+          "option": "Kiesel",
+          "image": "P005"
+        },
+        {
+          "sku": "COM0005-B",
+          "option": "Petrol",
+          "image": "P005b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0006",
+      "title": "Sofa Marlo",
+      "style": "Retro",
+      "department": "Polstermöbel / Sofas",
+      "categories": [
+        "pimcat111"
+      ],
+      "dimension": "Breite 204 cm",
+      "material": "Buche",
+      "room": "R06",
+      "variants": [
+        {
+          "sku": "COM0006-A",
+          "option": "Cognac",
+          "image": "P006"
+        },
+        {
+          "sku": "COM0006-B",
+          "option": "Oliv",
+          "image": "P006b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0007",
+      "title": "Sessel Ove",
+      "style": "Nordic",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112"
+      ],
+      "dimension": "Breite 80 cm",
+      "material": "Eiche",
+      "room": "R01",
+      "variants": [
+        {
+          "sku": "COM0007-A",
+          "option": "Wollweiß",
+          "image": "P007"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0008",
+      "title": "Sessel Yumi",
+      "style": "Japandi",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112",
+        "pimcat133"
+      ],
+      "dimension": "Breite 76 cm",
+      "material": "Esche",
+      "room": "R02",
+      "variants": [
+        {
+          "sku": "COM0008-A",
+          "option": "Natur",
+          "image": "P008"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0009",
+      "title": "Sessel Finn",
+      "style": "Urban",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112"
+      ],
+      "dimension": "Breite 90 cm",
+      "material": "Stahl",
+      "room": "R03",
+      "variants": [
+        {
+          "sku": "COM0009-A",
+          "option": "Rost",
+          "image": "P009"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0010",
+      "title": "Sessel Matti",
+      "style": "Landhaus",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112",
+        "pimcat133"
+      ],
+      "dimension": "Breite 84 cm",
+      "material": "Kiefer",
+      "room": "R04",
+      "variants": [
+        {
+          "sku": "COM0010-A",
+          "option": "Salbei",
+          "image": "P010"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0011",
+      "title": "Sessel Nora",
+      "style": "Modern",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112"
+      ],
+      "dimension": "Breite 78 cm",
+      "material": "Nussbaum",
+      "room": "R05",
+      "variants": [
+        {
+          "sku": "COM0011-A",
+          "option": "Taupe",
+          "image": "P011"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0012",
+      "title": "Sessel Juno",
+      "style": "Retro",
+      "department": "Polstermöbel / Sessel",
+      "categories": [
+        "pimcat112",
+        "pimcat133"
+      ],
+      "dimension": "Breite 82 cm",
+      "material": "Buche",
+      "room": "R06",
+      "variants": [
+        {
+          "sku": "COM0012-A",
+          "option": "Oliv",
+          "image": "P012"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0013",
+      "title": "Couchtisch Alva",
+      "style": "Nordic",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 100 cm",
+      "material": "Eiche",
+      "room": "R01",
+      "variants": [
+        {
+          "sku": "COM0013-A",
+          "option": "Esche",
+          "image": "P013"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0014",
+      "title": "Couchtisch Rei",
+      "style": "Japandi",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 90 cm",
+      "material": "Esche",
+      "room": "R02",
+      "variants": [
+        {
+          "sku": "COM0014-A",
+          "option": "Eiche",
+          "image": "P014"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0015",
+      "title": "Couchtisch Canto",
+      "style": "Urban",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 115 cm",
+      "material": "Stahl",
+      "room": "R03",
+      "variants": [
+        {
+          "sku": "COM0015-A",
+          "option": "Stahl",
+          "image": "P015"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0016",
+      "title": "Couchtisch Kaja",
+      "style": "Landhaus",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 106 cm",
+      "material": "Kiefer",
+      "room": "R04",
+      "variants": [
+        {
+          "sku": "COM0016-A",
+          "option": "Kiefer",
+          "image": "P016"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0017",
+      "title": "Couchtisch Riva",
+      "style": "Modern",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 120 cm",
+      "material": "Nussbaum",
+      "room": "R05",
+      "variants": [
+        {
+          "sku": "COM0017-A",
+          "option": "Travertin",
+          "image": "P017"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0018",
+      "title": "Couchtisch Tito",
+      "style": "Retro",
+      "department": "Tische / Beistelltische",
+      "categories": [
+        "pimcat113"
+      ],
+      "dimension": "Länge 95 cm",
+      "material": "Buche",
+      "room": "R06",
+      "variants": [
+        {
+          "sku": "COM0018-A",
+          "option": "Nussbaum",
+          "image": "P018"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0019",
+      "title": "Stehleuchte Lin",
+      "style": "Nordic",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 148 cm",
+      "material": "Glas und Metall",
+      "room": "R01",
+      "variants": [
+        {
+          "sku": "COM0019-A",
+          "option": "Weiß",
+          "image": "P019"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0020",
+      "title": "Stehleuchte Miko",
+      "style": "Japandi",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 135 cm",
+      "material": "Glas und Metall",
+      "room": "R02",
+      "variants": [
+        {
+          "sku": "COM0020-A",
+          "option": "Papier",
+          "image": "P020"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0021",
+      "title": "Stehleuchte Nero",
+      "style": "Urban",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 158 cm",
+      "material": "Glas und Metall",
+      "room": "R03",
+      "variants": [
+        {
+          "sku": "COM0021-A",
+          "option": "Schwarz",
+          "image": "P021"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0022",
+      "title": "Stehleuchte Flora",
+      "style": "Landhaus",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 145 cm",
+      "material": "Glas und Metall",
+      "room": "R04",
+      "variants": [
+        {
+          "sku": "COM0022-A",
+          "option": "Leinen",
+          "image": "P022"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0023",
+      "title": "Stehleuchte Edda",
+      "style": "Modern",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 162 cm",
+      "material": "Glas und Metall",
+      "room": "R05",
+      "variants": [
+        {
+          "sku": "COM0023-A",
+          "option": "Chrom",
+          "image": "P023"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0024",
+      "title": "Stehleuchte Lumo",
+      "style": "Retro",
+      "department": "Leuchten / Boden",
+      "categories": [
+        "pimcat210"
+      ],
+      "dimension": "Höhe 150 cm",
+      "material": "Glas und Metall",
+      "room": "R06",
+      "variants": [
+        {
+          "sku": "COM0024-A",
+          "option": "Messing",
+          "image": "P024"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0025",
+      "title": "Esstisch Taro",
+      "style": "Nordic",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 180 cm",
+      "material": "Eiche",
+      "room": "R07",
+      "variants": [
+        {
+          "sku": "COM0025-A",
+          "option": "Eiche",
+          "image": "P025"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0026",
+      "title": "Esstisch Sora",
+      "style": "Japandi",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 160 cm",
+      "material": "Esche",
+      "room": "R08",
+      "variants": [
+        {
+          "sku": "COM0026-A",
+          "option": "Esche",
+          "image": "P026"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0027",
+      "title": "Esstisch Vigo",
+      "style": "Urban",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 210 cm",
+      "material": "Stahl",
+      "room": "R09",
+      "variants": [
+        {
+          "sku": "COM0027-A",
+          "option": "Stahl und Holz",
+          "image": "P027"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0028",
+      "title": "Esstisch Marta",
+      "style": "Landhaus",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 200 cm",
+      "material": "Kiefer",
+      "room": "R10",
+      "variants": [
+        {
+          "sku": "COM0028-A",
+          "option": "Kiefer",
+          "image": "P028"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0029",
+      "title": "Esstisch Rune",
+      "style": "Modern",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 220 cm",
+      "material": "Nussbaum",
+      "room": "R11",
+      "variants": [
+        {
+          "sku": "COM0029-A",
+          "option": "Keramik",
+          "image": "P029"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0030",
+      "title": "Esstisch Carlo",
+      "style": "Retro",
+      "department": "Tische / Esstische",
+      "categories": [
+        "pimcat121"
+      ],
+      "dimension": "Länge 170 cm",
+      "material": "Buche",
+      "room": "R12",
+      "variants": [
+        {
+          "sku": "COM0030-A",
+          "option": "Nussbaum",
+          "image": "P030"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0031",
+      "title": "Esszimmerstuhl Lina",
+      "style": "Nordic",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 47 cm",
+      "material": "Eiche",
+      "room": "R07",
+      "variants": [
+        {
+          "sku": "COM0031-A",
+          "option": "Eiche natur",
+          "image": "P031"
+        },
+        {
+          "sku": "COM0031-B",
+          "option": "Schwarz",
+          "image": "P031b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0032",
+      "title": "Esszimmerstuhl Aki",
+      "style": "Japandi",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 49 cm",
+      "material": "Esche",
+      "room": "R08",
+      "variants": [
+        {
+          "sku": "COM0032-A",
+          "option": "Natur",
+          "image": "P032"
+        },
+        {
+          "sku": "COM0032-B",
+          "option": "Oliv",
+          "image": "P032b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0033",
+      "title": "Esszimmerstuhl Amos",
+      "style": "Urban",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 51 cm",
+      "material": "Stahl",
+      "room": "R09",
+      "variants": [
+        {
+          "sku": "COM0033-A",
+          "option": "Graphit",
+          "image": "P033"
+        },
+        {
+          "sku": "COM0033-B",
+          "option": "Tabak",
+          "image": "P033b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0034",
+      "title": "Esszimmerstuhl Frida",
+      "style": "Landhaus",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 46 cm",
+      "material": "Kiefer",
+      "room": "R10",
+      "variants": [
+        {
+          "sku": "COM0034-A",
+          "option": "Weiß",
+          "image": "P034"
+        },
+        {
+          "sku": "COM0034-B",
+          "option": "Salbei",
+          "image": "P034b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0035",
+      "title": "Esszimmerstuhl Nova",
+      "style": "Modern",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 48 cm",
+      "material": "Nussbaum",
+      "room": "R11",
+      "variants": [
+        {
+          "sku": "COM0035-A",
+          "option": "Sand",
+          "image": "P035"
+        },
+        {
+          "sku": "COM0035-B",
+          "option": "Petrol",
+          "image": "P035b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0036",
+      "title": "Esszimmerstuhl Theo",
+      "style": "Retro",
+      "department": "Sitzmöbel / Stühle",
+      "categories": [
+        "pimcat122"
+      ],
+      "dimension": "Breite 52 cm",
+      "material": "Buche",
+      "room": "R12",
+      "variants": [
+        {
+          "sku": "COM0036-A",
+          "option": "Cognac",
+          "image": "P036"
+        },
+        {
+          "sku": "COM0036-B",
+          "option": "Senf",
+          "image": "P036b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0037",
+      "title": "Sideboard Sven",
+      "style": "Nordic",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123",
+        "pimcat114"
+      ],
+      "dimension": "Breite 160 cm",
+      "material": "Eiche",
+      "room": "R07",
+      "variants": [
+        {
+          "sku": "COM0037-A",
+          "option": "Eiche",
+          "image": "P037"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0038",
+      "title": "Sideboard Kumo",
+      "style": "Japandi",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123"
+      ],
+      "dimension": "Breite 140 cm",
+      "material": "Esche",
+      "room": "R08",
+      "variants": [
+        {
+          "sku": "COM0038-A",
+          "option": "Esche",
+          "image": "P038"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0039",
+      "title": "Sideboard Arlo",
+      "style": "Urban",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123",
+        "pimcat114"
+      ],
+      "dimension": "Breite 180 cm",
+      "material": "Stahl",
+      "room": "R09",
+      "variants": [
+        {
+          "sku": "COM0039-A",
+          "option": "Schwarz",
+          "image": "P039"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0040",
+      "title": "Sideboard Hilda",
+      "style": "Landhaus",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123"
+      ],
+      "dimension": "Breite 170 cm",
+      "material": "Kiefer",
+      "room": "R10",
+      "variants": [
+        {
+          "sku": "COM0040-A",
+          "option": "Creme",
+          "image": "P040"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0041",
+      "title": "Sideboard Neve",
+      "style": "Modern",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123",
+        "pimcat114"
+      ],
+      "dimension": "Breite 200 cm",
+      "material": "Nussbaum",
+      "room": "R11",
+      "variants": [
+        {
+          "sku": "COM0041-A",
+          "option": "Kiesel",
+          "image": "P041"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0042",
+      "title": "Sideboard Mio",
+      "style": "Retro",
+      "department": "Kastenmöbel / Sideboards",
+      "categories": [
+        "pimcat123"
+      ],
+      "dimension": "Breite 150 cm",
+      "material": "Buche",
+      "room": "R12",
+      "variants": [
+        {
+          "sku": "COM0042-A",
+          "option": "Nussbaum",
+          "image": "P042"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0043",
+      "title": "Pendelleuchte Halo",
+      "style": "Nordic",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 45 cm",
+      "material": "Glas und Metall",
+      "room": "R07",
+      "variants": [
+        {
+          "sku": "COM0043-A",
+          "option": "Opalglas",
+          "image": "P043"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0044",
+      "title": "Pendelleuchte Raku",
+      "style": "Japandi",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 60 cm",
+      "material": "Glas und Metall",
+      "room": "R08",
+      "variants": [
+        {
+          "sku": "COM0044-A",
+          "option": "Papier",
+          "image": "P044"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0045",
+      "title": "Pendelleuchte Elio",
+      "style": "Urban",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 42 cm",
+      "material": "Glas und Metall",
+      "room": "R09",
+      "variants": [
+        {
+          "sku": "COM0045-A",
+          "option": "Schwarz",
+          "image": "P045"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0046",
+      "title": "Pendelleuchte Alma",
+      "style": "Landhaus",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 48 cm",
+      "material": "Glas und Metall",
+      "room": "R10",
+      "variants": [
+        {
+          "sku": "COM0046-A",
+          "option": "Keramik",
+          "image": "P046"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0047",
+      "title": "Pendelleuchte Luna",
+      "style": "Modern",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 55 cm",
+      "material": "Glas und Metall",
+      "room": "R11",
+      "variants": [
+        {
+          "sku": "COM0047-A",
+          "option": "Weiß",
+          "image": "P047"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0048",
+      "title": "Pendelleuchte Pip",
+      "style": "Retro",
+      "department": "Leuchten / Decke",
+      "categories": [
+        "pimcat220"
+      ],
+      "dimension": "Durchmesser 38 cm",
+      "material": "Glas und Metall",
+      "room": "R12",
+      "variants": [
+        {
+          "sku": "COM0048-A",
+          "option": "Bernstein",
+          "image": "P048"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0049",
+      "title": "Bett Ivar",
+      "style": "Nordic",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 160 cm",
+      "material": "Eiche",
+      "room": "R13",
+      "variants": [
+        {
+          "sku": "COM0049-A",
+          "option": "Eiche",
+          "image": "P049"
+        },
+        {
+          "sku": "COM0049-B",
+          "option": "Weiß",
+          "image": "P049b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0050",
+      "title": "Bett Hana",
+      "style": "Japandi",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 140 cm",
+      "material": "Esche",
+      "room": "R14",
+      "variants": [
+        {
+          "sku": "COM0050-A",
+          "option": "Esche",
+          "image": "P050"
+        },
+        {
+          "sku": "COM0050-B",
+          "option": "Eiche",
+          "image": "P050b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0051",
+      "title": "Bett Oskar",
+      "style": "Urban",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 180 cm",
+      "material": "Stahl",
+      "room": "R15",
+      "variants": [
+        {
+          "sku": "COM0051-A",
+          "option": "Graphit",
+          "image": "P051"
+        },
+        {
+          "sku": "COM0051-B",
+          "option": "Grau",
+          "image": "P051b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0052",
+      "title": "Bett Greta",
+      "style": "Landhaus",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 160 cm",
+      "material": "Kiefer",
+      "room": "R16",
+      "variants": [
+        {
+          "sku": "COM0052-A",
+          "option": "Kiefer",
+          "image": "P052"
+        },
+        {
+          "sku": "COM0052-B",
+          "option": "Weiß",
+          "image": "P052b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0053",
+      "title": "Bett Noa",
+      "style": "Modern",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 180 cm",
+      "material": "Nussbaum",
+      "room": "R17",
+      "variants": [
+        {
+          "sku": "COM0053-A",
+          "option": "Beige",
+          "image": "P053"
+        },
+        {
+          "sku": "COM0053-B",
+          "option": "Salbei",
+          "image": "P053b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0054",
+      "title": "Bett Bruno",
+      "style": "Retro",
+      "department": "Schlafmöbel / Betten",
+      "categories": [
+        "pimcat131"
+      ],
+      "dimension": "Liegebreite 140 cm",
+      "material": "Buche",
+      "room": "R18",
+      "variants": [
+        {
+          "sku": "COM0054-A",
+          "option": "Nussbaum",
+          "image": "P054"
+        },
+        {
+          "sku": "COM0054-B",
+          "option": "Eiche",
+          "image": "P054b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0055",
+      "title": "Nachttisch Ida",
+      "style": "Nordic",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 42 cm",
+      "material": "Eiche",
+      "room": "R13",
+      "variants": [
+        {
+          "sku": "COM0055-A",
+          "option": "Eiche",
+          "image": "P055"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0056",
+      "title": "Nachttisch Sumi",
+      "style": "Japandi",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 36 cm",
+      "material": "Esche",
+      "room": "R14",
+      "variants": [
+        {
+          "sku": "COM0056-A",
+          "option": "Esche",
+          "image": "P056"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0057",
+      "title": "Nachttisch Otis",
+      "style": "Urban",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 45 cm",
+      "material": "Stahl",
+      "room": "R15",
+      "variants": [
+        {
+          "sku": "COM0057-A",
+          "option": "Graphit",
+          "image": "P057"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0058",
+      "title": "Nachttisch Ida-Marie",
+      "style": "Landhaus",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 48 cm",
+      "material": "Kiefer",
+      "room": "R16",
+      "variants": [
+        {
+          "sku": "COM0058-A",
+          "option": "Weiß",
+          "image": "P058"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0059",
+      "title": "Nachttisch Liva",
+      "style": "Modern",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 50 cm",
+      "material": "Nussbaum",
+      "room": "R17",
+      "variants": [
+        {
+          "sku": "COM0059-A",
+          "option": "Sand",
+          "image": "P059"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0060",
+      "title": "Nachttisch Rio",
+      "style": "Retro",
+      "department": "Kastenmöbel / Kleinmöbel",
+      "categories": [
+        "pimcat132"
+      ],
+      "dimension": "Breite 40 cm",
+      "material": "Buche",
+      "room": "R18",
+      "variants": [
+        {
+          "sku": "COM0060-A",
+          "option": "Nussbaum",
+          "image": "P060"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0061",
+      "title": "Schreibtisch Nils",
+      "style": "Nordic",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 120 cm",
+      "material": "Eiche",
+      "room": "R13",
+      "variants": [
+        {
+          "sku": "COM0061-A",
+          "option": "Eiche",
+          "image": "P061"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0062",
+      "title": "Schreibtisch Ken",
+      "style": "Japandi",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 110 cm",
+      "material": "Esche",
+      "room": "R14",
+      "variants": [
+        {
+          "sku": "COM0062-A",
+          "option": "Esche",
+          "image": "P062"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0063",
+      "title": "Schreibtisch Falk",
+      "style": "Urban",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 150 cm",
+      "material": "Stahl",
+      "room": "R15",
+      "variants": [
+        {
+          "sku": "COM0063-A",
+          "option": "Schwarz",
+          "image": "P063"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0064",
+      "title": "Schreibtisch Anni",
+      "style": "Landhaus",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 130 cm",
+      "material": "Kiefer",
+      "room": "R16",
+      "variants": [
+        {
+          "sku": "COM0064-A",
+          "option": "Kiefer",
+          "image": "P064"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0065",
+      "title": "Schreibtisch Vela",
+      "style": "Modern",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 160 cm",
+      "material": "Nussbaum",
+      "room": "R17",
+      "variants": [
+        {
+          "sku": "COM0065-A",
+          "option": "Weiß",
+          "image": "P065"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0066",
+      "title": "Schreibtisch Hugo",
+      "style": "Retro",
+      "department": "Tische / Arbeitstische",
+      "categories": [
+        "pimcat141"
+      ],
+      "dimension": "Breite 115 cm",
+      "material": "Buche",
+      "room": "R18",
+      "variants": [
+        {
+          "sku": "COM0066-A",
+          "option": "Nussbaum",
+          "image": "P066"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0067",
+      "title": "Bürostuhl Eli",
+      "style": "Nordic",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 57 cm",
+      "material": "Eiche",
+      "room": "R13",
+      "variants": [
+        {
+          "sku": "COM0067-A",
+          "option": "Grau",
+          "image": "P067"
+        },
+        {
+          "sku": "COM0067-B",
+          "option": "Graphit",
+          "image": "P067b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0068",
+      "title": "Bürostuhl Enso",
+      "style": "Japandi",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 56 cm",
+      "material": "Esche",
+      "room": "R14",
+      "variants": [
+        {
+          "sku": "COM0068-A",
+          "option": "Beige",
+          "image": "P068"
+        },
+        {
+          "sku": "COM0068-B",
+          "option": "Schwarz",
+          "image": "P068b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0069",
+      "title": "Bürostuhl Alex",
+      "style": "Urban",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 65 cm",
+      "material": "Stahl",
+      "room": "R15",
+      "variants": [
+        {
+          "sku": "COM0069-A",
+          "option": "Schwarz",
+          "image": "P069"
+        },
+        {
+          "sku": "COM0069-B",
+          "option": "Grau",
+          "image": "P069b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0070",
+      "title": "Bürostuhl Klara",
+      "style": "Landhaus",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 58 cm",
+      "material": "Kiefer",
+      "room": "R16",
+      "variants": [
+        {
+          "sku": "COM0070-A",
+          "option": "Sand",
+          "image": "P070"
+        },
+        {
+          "sku": "COM0070-B",
+          "option": "Blau",
+          "image": "P070b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0071",
+      "title": "Bürostuhl Lio",
+      "style": "Modern",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 61 cm",
+      "material": "Nussbaum",
+      "room": "R17",
+      "variants": [
+        {
+          "sku": "COM0071-A",
+          "option": "Grau",
+          "image": "P071"
+        },
+        {
+          "sku": "COM0071-B",
+          "option": "Petrol",
+          "image": "P071b"
+        }
+      ],
+      "online": false
+    },
+    {
+      "id": "COM0072",
+      "title": "Bürostuhl Fred",
+      "style": "Retro",
+      "department": "Sitzmöbel / Drehstühle",
+      "categories": [
+        "pimcat142"
+      ],
+      "dimension": "Breite 60 cm",
+      "material": "Buche",
+      "room": "R18",
+      "variants": [
+        {
+          "sku": "COM0072-A",
+          "option": "Cognac",
+          "image": "P072"
+        },
+        {
+          "sku": "COM0072-B",
+          "option": "Oliv",
+          "image": "P072b"
+        }
+      ],
+      "online": false
+    }
+  ]
+}
