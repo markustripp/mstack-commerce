@@ -66,7 +66,7 @@ impl ServerHandler for Service {
         };
         ServerConfig::new(caps)
             .with_server_info(Implementation::new(SERVICE_NAME, env!("CARGO_PKG_VERSION")))
-            .with_instructions("Single-tenant mstack MCP service backed by embedded Turso.")
+            .with_instructions("Report Shopify order quantities by SKU and Vienna date, including payments, cancellations and refunds. Reconcile missed order events when needed.")
     }
 
     async fn list_skills(
@@ -130,7 +130,7 @@ impl ServerHandler for Service {
 #[tool_router]
 impl Service {
     #[tool(
-        description = "Aggregate quantities per SKU for an optional Austrian order date YYYY-MM-DD. No customer data.",
+        description = "Report ordered, paid, cancelled and refunded quantities by SKU. Optionally filter by order date in Vienna (YYYY-MM-DD).",
         annotations(read_only_hint = true)
     )]
     async fn order_report(
@@ -151,7 +151,7 @@ impl Service {
     }
 
     #[tool(
-        description = "Read back recent Shopify orders and reconcile missed events. Up to 60 days.",
+        description = "Reconcile missed events by importing recent Shopify orders. Updates local data. Defaults to 7 days, maximum 60.",
         annotations(read_only_hint = false)
     )]
     async fn order_reconcile(

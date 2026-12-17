@@ -7,7 +7,7 @@ x-common: &common
 
 services:
   commerce-auth:
-    image: mstack-auth:demo-20261214-d9ba03f3
+    image: mstack-auth:009afd28ca5651262e62caba4811741368c1bbde
     restart: unless-stopped
     volumes: [commerce_auth_data:/data]
     environment:
@@ -22,7 +22,7 @@ services:
     x-ports: ["commerce-auth.headcodecms.com:3081/https"]
 
   commerce-hub:
-    image: mstack-hub:commerce-20261217-b6144d7b77
+    image: mstack-hub:22945e60108cd1c17b10912ac454623fc401eb8a
     restart: unless-stopped
     volumes: [commerce_hub_data:/data]
     environment:
@@ -46,7 +46,7 @@ services:
     x-ports: ["commerce-cms.headcodecms.com:3080/https"]
 
   commerce-pim:
-    image: commerce-pim:${PIM_VERSION:-3}
+    image: commerce-pim:${PIM_VERSION:-4}
     restart: unless-stopped
     volumes: [commerce_pim_data:/data]
     environment:
@@ -60,7 +60,7 @@ services:
     x-ports: ["commerce-pim.headcodecms.com:3080/https"]
 
   commerce-inventory:
-    image: commerce-inventory:${INVENTORY_VERSION:-2}
+    image: commerce-inventory:${INVENTORY_VERSION:-3}
     restart: unless-stopped
     volumes: [commerce_inventory_data:/data]
     environment:
@@ -69,7 +69,7 @@ services:
     x-ports: ["commerce-inventory.headcodecms.com:3080/https"]
 
   commerce-order:
-    image: commerce-order:${ORDER_VERSION:-2}
+    image: commerce-order:${ORDER_VERSION:-3}
     restart: unless-stopped
     volumes: [commerce_order_data:/data]
     environment:

@@ -11,6 +11,8 @@ MSTACK_DATA_DIR=/tmp/cms headcode seed /check/cms.seed.json
 PORT=3120 MSTACK_URL=$MSTACK_HUB_URL MSTACK_DATA_DIR=/tmp/hub mstack-hub >/tmp/hub-log 2>&1 &
 PORT=3122 HEADCODE_URL=http://localhost:3122 MSTACK_DATA_DIR=/tmp/cms headcode >/tmp/cms-log 2>&1 &
 PORT=3123 MSTACK_URL=http://localhost:3123 MSTACK_DATA_DIR=/tmp/pim commerce-pim >/tmp/pim-log 2>&1 &
+PORT=3124 MSTACK_URL=http://localhost:3124 MSTACK_DATA_DIR=/tmp/order commerce-order >/tmp/order-log 2>&1 &
+PORT=3125 MSTACK_URL=http://localhost:3125 MSTACK_DATA_DIR=/tmp/inventory commerce-inventory >/tmp/inventory-log 2>&1 &
 PORT=3121 node /app/server.mjs >/tmp/auth-log 2>&1 &
 sleep 3
 node --dns-result-order=ipv4first /check/combined.mjs

@@ -4,6 +4,12 @@
 
 Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte und Bestellungen über mehrere MCP-Dienste verbindet. Das Sortiment ist fiktiv. Für den Checkout gilt der Passwortschutz von Shopify. Es gibt keine echten Zahlungen und keinen Versand.
 
+## Architektur
+
+- **Storefront** mit Next.js auf Vercel. Headcode liefert Inhalte, das PIM die Navigation und Shopify Preise und Checkout.
+- **Backend** mit unabhängigen Rust-Diensten auf Uncloud. PIM, Inventory und Order haben jeweils eine eigene Turso-Datenbank. Produktsync und Bestellabgleich laufen auch ohne Agent.
+- **MCP** verbindet den Agenten direkt mit den Diensten. Der Hub verwaltet Zugänge. Der Client wählt die Tools aus.
+
 ## Zugriff
 
 - **Hub** verwaltet den Katalog und die Rollenpakete. Für die vorbelegten Dienste PIM, Inventory und Order gibt das Paket `commerce-admin` die Admin-Rechte. Eine neue Person kann es mit einer Hub-Einladung erhalten. Nach Rollenänderungen den jeweiligen Dienst neu verbinden.

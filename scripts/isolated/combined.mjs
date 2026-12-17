@@ -152,28 +152,36 @@ async function connect(port, who = email) {
 
   // 4. MCP helpers.
   let id = 0;
-  const rpc = (token, url, method, params) =>
-    fetch(url, {
+  const signed = await signIn(who, "oauth");
+  const version = "2026-07-28";
+  const rpc = async (method, params = {}) => {
+    const _meta = {
+      "io.modelcontextprotocol/protocolVersion": version,
+      "io.modelcontextprotocol/clientInfo": { name: "commerce-test", version: "1" },
+      "io.modelcontextprotocol/clientCapabilities": {},
+    };
+    const response = await fetch(mcpUrl, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${token}`,
+        authorization: `Bearer ${signed.token}`,
         "content-type": "application/json",
         accept: "application/json, text/event-stream",
-        "mcp-protocol-version": "2025-11-25",
+        "mcp-protocol-version": version,
+        "mcp-method": method,
+        ...(params.name && { "mcp-name": params.name }),
       },
-      body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params }),
+      body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params: { ...params, _meta } }),
     });
-  const call = async (token, name, args = {}) => {
-    const response = await step(`tools/call ${name}`, () =>
-      rpc(token, mcpUrl, "tools/call", { name, arguments: args }).then((r) => r.json()),
-    );
+    return response.json();
+  };
+  const call = async (name, args = {}) => {
+    const response = await rpc("tools/call", { name, arguments: args });
     if (response.error) return { refused: response.error.message };
     if (response.result?.isError) return { refused: JSON.stringify(response.result.content) };
     return response.result.structuredContent;
   };
 
-  const signed = await signIn(who, "oauth");
-  return { ...signed, call: (name, args) => call(signed.token, name, args) };
+  return { ...signed, rpc, call };
 }
 const hub = await connect(3120);
 const invite = async (client, name) => {
@@ -193,6 +201,20 @@ const assign = async (role) => {
 };
 await assign("viewer");
 const reader = await connect(3123);
+const order = await connect(3124);
+const inventory = await connect(3125);
+for (const [service, name, topic] of [
+  [reader, "pim_catalog", /product/i],
+  [order, "order_report", /order/i],
+  [inventory, "inventory_stock", /stock/i],
+]) {
+  const info = await service.rpc("server/discover");
+  const list = await service.rpc("tools/list");
+  check(topic.test(info.result?.instructions), name + " server instructions");
+  check(list.result?.tools.some((t) => t.name === name && topic.test(t.description)), name + " description");
+}
+check((await inventory.call("inventory_stock", { sku: "COM0031-B" })).stock?.length === 2, "viewer sees both locations");
+check((await order.call("order_report")).zone === "Europe/Vienna", "viewer sees order report");
 check(reader.sub === hub.sub, "same user in PIM and hub");
 let checkRead = await reader.call("pim_catalog", { query: "COM0031" });
 check(checkRead?.items?.length === 1, "viewer sees Lina");

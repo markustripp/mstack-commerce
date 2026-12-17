@@ -65,7 +65,7 @@ impl ServerHandler for Service {
         };
         ServerConfig::new(caps)
             .with_server_info(Implementation::new(SERVICE_NAME, env!("CARGO_PKG_VERSION")))
-            .with_instructions("Single-tenant mstack MCP service backed by embedded Turso.")
+            .with_instructions("Check stock and reservations by SKU in Salzburg and Vienna (Wien). Reservations are simulated for ten minutes and do not guarantee availability at checkout.")
     }
 
     async fn list_skills(
@@ -129,7 +129,7 @@ impl ServerHandler for Service {
 #[tool_router]
 impl Service {
     #[tool(
-        description = "Read demo stock and active reservations per SKU in Salzburg and Wien.",
+        description = "Check demo stock and active reservations by SKU in Salzburg and Vienna (Wien).",
         annotations(read_only_hint = true)
     )]
     async fn inventory_stock(

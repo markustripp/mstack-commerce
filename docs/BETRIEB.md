@@ -26,6 +26,16 @@ Bei einer Übergabe oder Rollenänderung im jeweiligen Dienst neu anmelden. Der 
 3. Vom Repository aus `node scripts/smoke.mjs` ausführen. Mit gesetztem `STOREFRONT_KEY` werden alle 21 Collections gegen die Ausgangsdaten geprüft. Mit beiden Hook-Schlüsseln werden auch gültige und manipulierte Anfragen getestet. Das leert die Demo-Caches.
 4. Auf dem Host prüft `sh scripts/isolated/run.sh` den Zugriff mit einer eigenen Wegwerfdatenbank. Der Container hat nur Loopback. Er verwendet die laufenden Binärversionen und die öffentlichen Beispieldaten. Es werden keine echten Anmeldelinks verschickt.
 
+## Tool-Auswahl in Claude Code prüfen
+
+PIM, Inventory und Order mit Leserechten verbinden. In einer neuen Sitzung ohne Tool-Namen fragen.
+
+> Ermittle die SKU des schwarzen Stuhls Lina. Wie viele Stück sind in Salzburg und Wien verfügbar? Wie viele wurden gestern nach Wiener Zeit bestellt und wie viele erstattet? Bitte nur lesen.
+
+Erwartet werden `pim_catalog`, `inventory_stock` und `order_report`. Die SKU muss in allen Ergebnissen übereinstimmen. Fehlen Bestelldaten, soll Claude die Lücke benennen. Es darf keine Reservierung, Freigabe oder Synchronisation auslösen.
+
+Der isolierte Test prüft `server/discover`, `tools/list`, Lesezugriffe und Rollen mit MCP `2026-07-28`. Die Auswahl der Tools durch das Modell wird separat geprüft.
+
 ## Ersteinrichtung
 
 `python3 scripts/catalog.py` erzeugt aus der CSV die Produkt-, Preis-, Menü- und Bestandsdaten. `python3 scripts/seed.py` erzeugt den Hub-Katalog, die Rollenpakete und die Headcode-Startseite. `sh scripts/bootstrap.sh` initialisiert Hub und CMS auf dem Host bei gestoppten Diensten. Das Schema und die Startseite müssen zur Storefront passen.

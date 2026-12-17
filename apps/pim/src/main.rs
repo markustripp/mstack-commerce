@@ -66,7 +66,7 @@ impl ServerHandler for Service {
         };
         ServerConfig::new(caps)
             .with_server_info(Implementation::new(SERVICE_NAME, env!("CARGO_PKG_VERSION")))
-            .with_instructions("Single-tenant mstack MCP service backed by embedded Turso.")
+            .with_instructions("Find products by SKU, title or ID. Check product readiness and category placement, edit drafts and publish approved changes to Shopify.")
     }
 
     async fn list_skills(
@@ -130,7 +130,7 @@ impl ServerHandler for Service {
 #[tool_router]
 impl Service {
     #[tool(
-        description = "Search by SKU, title or ID. Inspect readiness, corporate and published online categories, and latest Shopify result.",
+        description = "Find products by SKU, title or ID. Check readiness, internal and online categories, and the latest Shopify sync.",
         annotations(read_only_hint = true)
     )]
     async fn pim_catalog(
@@ -172,7 +172,7 @@ impl Service {
     }
 
     #[tool(
-        description = "Approve and queue this complete product or withdraw it. Retry by submitting the desired state again.",
+        description = "Publish a complete product to Shopify or withdraw it. Queues a sync. Submit the desired state again to retry.",
         annotations(read_only_hint = false)
     )]
     async fn pim_release(
