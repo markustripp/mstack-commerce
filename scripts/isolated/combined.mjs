@@ -195,6 +195,8 @@ check(
   ["commerce-cms", "commerce-pim"].every((id) => JSON.stringify(apps).includes(id)),
   "hub catalog contains CMS + PIM",
 );
+const { install_commands: setup } = await hub.call("app_get", { slug: "commerce-pim" });
+check(setup.claude_code.includes("http://localhost:3123/mcp") && setup.codex.includes("commerce-pim"), "PIM connection commands");
 const assign = async (role) => {
   const r = await hub.call("user_bundles_set", { sub: hub.sub, bundles: ["commerce-" + role] });
   check(!r?.refused, "assigned " + role);
