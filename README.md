@@ -4,9 +4,15 @@
 
 Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte und Bestellungen über mehrere MCP-Dienste verbindet. Das Sortiment ist fiktiv. Für den Checkout gilt der Passwortschutz von Shopify. Es gibt keine echten Zahlungen und keinen Versand.
 
+## Zugriff
+
+- **Hub** verwaltet den Katalog und die Rollenpakete. Für die vorbelegten Dienste PIM, Inventory und Order gibt das Paket `commerce-admin` die Admin-Rechte. Eine neue Person kann es mit einer Hub-Einladung erhalten. Nach Rollenänderungen den jeweiligen Dienst neu verbinden.
+- **Eigene Apps** gehören der Person, die sie erstellt. Sobald ein Hub-Admin den internen MCP-Dienst aktiviert, erhält der Owner die Rolle `admin`. Vor dem Entfernen eines Mitglieds müssen alle seine Apps übergeben werden. [Übergabe und Sperre](docs/BETRIEB.md#berechtigungen)
+- **Headcode** verwaltet Mitglieder separat. Wer dort noch keinen Zugang hat, löst mit demselben Konto eine CMS-Einladung ein. Für bereits eingerichtete Konten entfällt dieser Schritt. Shopify verwaltet seine Berechtigungen selbst.
+
 ## Demo mit Lina
 
-1. Im Hub anmelden und die Einladung annehmen. Das Paket `commerce-admin` enthält die Rollen der internen Dienste. Für Headcode mit demselben Konto die separate CMS-Einladung einlösen. Nach Rollenänderungen den jeweiligen Dienst neu verbinden.
+1. Im Hub anmelden und den Zugriff auf PIM, Headcode und Order prüfen.
 2. Im Agenten `pim_catalog` nach `COM0031` fragen. Lina gibt es in Eiche natur und Schwarz. `pim_edit` mit leerem `room` speichert einen unvollständigen Entwurf. Die zuletzt freigegebene Fassung bleibt online. Ein neuer Freigabeversuch muss scheitern.
 3. Das Bild `R07` ergänzen. Ein Admin startet `pim_release` mit `online: true`. Den Status bis zur Bestätigung in `pim_catalog` prüfen. Bei Fehlern versucht der Dienst die Übertragung erneut. Eine erneute Freigabe stößt den Abgleich sofort an. `online: false` zieht den Artikel aus dem Vertriebskanal zurück.
 4. In Headcode den Entwurf von `home` bearbeiten. Der Abschnitt `campaign` verweist auf `COM0031`. Vorschau prüfen und die Startseite freigeben. Änderungen an Artikeln werden separat im PIM freigegeben.
@@ -18,6 +24,7 @@ Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte
 
 | Dienst | Aufgabe |
 | --- | --- |
+| [commerce-auth](https://commerce-auth.headcodecms.com) | Anmeldung und dienstspezifische Zugriffstokens |
 | [commerce-hub](https://commerce-hub.headcodecms.com/mcp) | Katalog, Rollenpakete und Zugriffsanträge |
 | [commerce-pim](https://commerce-pim.headcodecms.com/mcp) | Produktentwürfe, Kategorien, Freigabe und Shopify-Abgleich |
 | [commerce-cms](https://commerce-cms.headcodecms.com/mcp) | Seitenschema, Inhalte, Vorschau, Veröffentlichung |
@@ -25,7 +32,7 @@ Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte
 | [commerce-order](https://commerce-order.headcodecms.com/mcp) | Signierte Webhooks, Bestellstatistik und stündlicher Abgleich der letzten sieben Tage |
 | [Shopify Catalog MCP](https://mstack-commerce.myshopify.com/api/ucp/mcp) | Produktsuche per UCP. Mit `node scripts/catalog-mcp.mjs Lina` direkt ausprobieren. |
 
-Jeder interne Dienst prüft Aussteller, Ziel und Rolle des Tokens. Der Hub ist kein Gateway. Die Berechtigungen bei Shopify gelten unabhängig. Die eigene Admin-App nutzt Client Credentials für die GraphQL Admin API. Der Shop kennt nur den Storefront-Zugang und die beiden Hook-Schlüssel. Die PIM- und Order-Dienste teilen sich im Dev Store eine Shopify-App. Für eine Trennung der Admin-Berechtigungen wären zwei Apps notwendig.
+Der Agent ruft die Dienste direkt auf. PIM, Inventory und Order prüfen die Rolle im jeweiligen Token. Headcode prüft die Mitgliedschaft anhand von Aussteller und Benutzer-ID. Die eigene Admin-App nutzt Client Credentials für die GraphQL Admin API. Der Shop kennt nur den Storefront-Zugang und die beiden Hook-Schlüssel. Die PIM- und Order-Dienste teilen sich im Dev Store eine Shopify-App. Für eine Trennung der Admin-Berechtigungen wären zwei Apps notwendig.
 
 ## Daten und Grenzen
 

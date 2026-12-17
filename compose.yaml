@@ -22,7 +22,7 @@ services:
     x-ports: ["commerce-auth.headcodecms.com:3081/https"]
 
   commerce-hub:
-    image: mstack-hub:demo-20261214-2516b59c
+    image: mstack-hub:commerce-20261217-b6144d7b77
     restart: unless-stopped
     volumes: [commerce_hub_data:/data]
     environment:

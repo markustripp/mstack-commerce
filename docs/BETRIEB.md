@@ -8,6 +8,17 @@ Der Uncloud-Kontext heißt `commerce`. Auf der ARM64-VM laufen sechs Dienste mit
 
 Die Zugangsdaten gehören ausschließlich in die Laufzeitumgebung. Die Variablennamen für Uncloud stehen in der Compose-Datei. Der Store-Client erhält niemals den Admin-Schlüssel. Die Shopify-App-Konfiguration liegt in [shopify.app.toml](../shopify/shopify.app.toml).
 
+## Berechtigungen
+
+Wer eine interne App im Hub erstellt, erhält für diese App die Rolle `admin`. Der Hub prüft dafür die Kombination aus Aussteller und Benutzer-ID. Für die vorbelegten Demo-Dienste gilt weiter das Paket `commerce-admin`. Headcode prüft zusätzlich seine eigene Mitgliederliste.
+
+- **Privat starten.** Ein Hub-Admin prüft den MCP-Endpunkt und wählt **Activate privately**. Die App bleibt privat. **Publish Org-Wide** veröffentlicht sie im Katalog.
+- **Übergeben.** In den App-Details **Transfer ownership** wählen. ID und Aussteller stehen im Kontomenü des neuen Owners. Die bisherigen Rechte aus Teams oder direkten Freigaben bleiben erhalten.
+- **Sperren.** Unter **Approvals & Access** die Person auswählen und **Suspend** verwenden. Der Hub sperrt den Zugriff sofort und liefert für neue Tokens keine App-Rollen mehr. Bereits ausgestellte App-Tokens können bis zum Ablauf gültig bleiben. Bei einem Austritt auch den Anmeldedienst sowie getrennte Zugänge in Headcode und bei externen Anbietern berücksichtigen.
+- **Entfernen.** Alle Apps einschließlich Entwürfen und archivierten Einträgen übergeben. Danach kann der Hub-Admin die Mitgliedschaft mit `member_revoke` entfernen.
+
+Bei einer Übergabe oder Rollenänderung im jeweiligen Dienst neu anmelden. Der isolierte Test prüft die Übergabe, die Sperre und die Rechte im signierten PIM-Token mit zwei fiktiven Konten.
+
 ## Änderungen
 
 1. In der betroffenen Rust-App `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` und `cargo test` ausführen. Die PIM-Oberfläche zusätzlich in `apps/pim/web` mit `npm ci`, `npm run lint` und `npm run build` prüfen. Den Shop mit `pnpm lint`, `pnpm typecheck` und `pnpm build` prüfen.

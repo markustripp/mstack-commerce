@@ -230,3 +230,44 @@ check(
 await cms.call("publish");
 check((await read()).includes("Isolated preview"), "CMS publish");
 console.log("PASS isolated");
+
+// Exercise ownership in the disposable Hub and verify the resulting signed PIM roles.
+const transfer = (client, slug, who) =>
+  client.call("app_transfer_ownership", { slug, iss: who.iss, sub: who.sub });
+const person = "maker@commerce.local";
+const member = await connect(3120, person);
+const { token } = await hub.call("invite_create", { role: "editor" });
+check((await member.call("invite_redeem", { token })).role === "editor", "editor onboarded");
+const flyer = { slug: "flyer", visibility: "public" };
+const draft = await member.call("create_app_prompt", {
+  name: "Flyer",
+  description: "Weekly offers",
+  components: ["mcp", "internal-app"],
+});
+check(draft.registered_draft, "creator draft");
+const detail = async () => (await member.call("app_get", { slug: flyer.slug })).app;
+check((await detail()).my_role === "admin", "creator gets app admin");
+check((await member.call("app_publish", flyer)).refused, "owner cannot publish organization wide");
+check((await hub.call("app_publish", flyer)).status === "live", "published by Hub admin");
+check((await detail()).my_role === "admin", "admin retained on publish");
+
+const subject = { iss: member.iss, sub: member.sub };
+const suspend = (suspended) => hub.call("member_suspend", { ...subject, suspended });
+const jwtRole = (client) => decode(client.token.split(".")[1]).role;
+check((await transfer(hub, "commerce-pim", member)).ok, "PIM assigned to editor");
+const ownerPim = await connect(3123, person);
+check(jwtRole(ownerPim) === "admin", "owner has signed PIM admin token");
+check((await ownerPim.call("pim_catalog", { query: "COM0031" })).items?.length === 1, "owner reads PIM");
+check((await hub.call("member_revoke", subject)).refused, "cannot remove an owner");
+check((await suspend(true)).ok, "emergency suspension");
+check((await member.call("my_setup")).refused, "previous Hub token blocked");
+const { members } = await hub.call("members_list");
+check(members.some((m) => m.sub === member.sub && m.suspended), "suspended member visible");
+check(!jwtRole(await connect(3123, person)), "suspended user receives no new PIM role");
+check((await transfer(hub, "commerce-pim", hub)).ok, "Hub admin takes over after suspension");
+check((await suspend(false)).ok, "Hub access restored");
+check(!jwtRole(await connect(3123, person)), "former owner has no PIM admin on next token");
+check((await transfer(member, flyer.slug, hub)).ok, "transfer by current owner");
+check((await hub.call("member_revoke", subject)).ok, "can now remove member");
+check((await hub.call("backup_snapshot")).size_bytes > 0, "Hub snapshot");
+console.log("PASS ownership");
