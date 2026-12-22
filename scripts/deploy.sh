@@ -37,10 +37,17 @@ if [[ $mode == deploy ]]; then
   [[ $run =~ ^[0-9]+$ ]] || fail "Release missing or failed"
   gh run download "$run" -R "$repo" -n "commerce-$sha" -D "$dir"
   image=$service:$sha
-  docker load -i "$dir/$app.tar"
-  digest=$(docker image inspect "$image" --format '{{.Id}}')
+  # Kiri omits labels from image inspect. Read the original OCI config instead.
+  archive="$dir/$app.tar"
+  config=$(tar -xOf "$archive" manifest.json | jq -er 'select(length == 1) | .[0].Config')
+  tar -xOf "$archive" "$config" > "$dir/config.json"
+  digest="sha256:$(shasum -a 256 "$dir/config.json" | cut -d' ' -f1)"
   [[ $digest == "$(cat "$dir/$app.id")" ]] || fail "Image ID mismatch"
-  [[ $(docker image inspect "$image" --format '{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}') == "arm64 $sha" ]] || fail "Wrong platform or revision"
+  jq -e --arg sha "$sha" '.os == "linux" and .architecture == "arm64" and
+    .config.Labels["org.opencontainers.image.revision"] == $sha' "$dir/config.json" >/dev/null \
+    || fail "Wrong platform or revision"
+  docker load -i "$archive"
+  [[ $(docker image inspect "$image" --format '{{.Id}}') == "$digest" ]] || fail "Loaded image ID mismatch"
   scripts/security.sh image "$image"
 else
   # Only the previous image recorded before the most recent attempted switch.
