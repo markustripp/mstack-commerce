@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Same checks locally and in CI. Each app owns its lockfiles.
+# Rust builds need no SQLx database env; cargo test uses TEST_DATABASE_URL.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if (($# == 0)); then
@@ -10,6 +11,7 @@ for app in "$@"; do (
   [[ "$app" =~ ^[a-z][a-z0-9-]*$ ]] || exit 2
   cd "apps/$app"
   if [[ -f Cargo.toml ]]; then
+    : "${TEST_DATABASE_URL:?Set TEST_DATABASE_URL to a disposable PostgreSQL 19 database}"
     cargo fmt --check
     cargo clippy --locked --all-targets -- -D warnings
     cargo test --locked

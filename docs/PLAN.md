@@ -1,6 +1,6 @@
 # mstack-commerce
 
-> Planungsstand vor der Umsetzung. Der geprüfte Stand steht in [Betrieb und Abnahme](BETRIEB.md).
+> Historischer Plan vom 15. Dezember 2026. Für PostgreSQL 19, Tests, Sicherung und Deployment gilt [Betrieb und Abnahme](BETRIEB.md).
 
 Fahrplan für die eigenständige Commerce-Demo · 15. Dezember 2026
 
