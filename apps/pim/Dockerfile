@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 FROM node:26-slim AS web
 WORKDIR /web
-COPY web/package.json web/package-lock.json* ./
-RUN npm install --no-audit --no-fund
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY web ./
 RUN npm run build
 
@@ -13,15 +13,16 @@ COPY Cargo.toml Cargo.lock ./
 RUN mkdir src && echo "fn main() {}" > src/main.rs
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/app/target \
-    cargo build --release && rm -rf src
+    cargo build --locked --release && rm -rf src
 
 COPY src ./src
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/app/target \
-    touch src/main.rs && cargo build --release && cp target/release/commerce-pim /usr/local/bin/commerce-pim
+    touch src/main.rs && cargo build --locked --release && cp target/release/commerce-pim /usr/local/bin/commerce-pim
 
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+  && apt-get install -y --no-install-recommends ca-certificates \
   && rm -rf /var/lib/apt/lists/* \
   && useradd -r -u 1001 -m mstack \
   && mkdir -p /data /app/skills /app/web && chown -R mstack:mstack /data /app

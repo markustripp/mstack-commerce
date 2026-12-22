@@ -1,8 +1,8 @@
 #!/bin/sh
 # Run once on the new host with all services stopped, from the project directory.
 set -eu
-hub=mstack-hub:22945e60108cd1c17b10912ac454623fc401eb8a
-cms=ghcr.io/headcodecms/headcode:6812a0a37167d620e7eb930b7c8a9337228cb58b
+hub=$(scripts/image.sh hub)
+cms=$(scripts/image.sh cms)
 for volume in commerce_hub_data commerce_cms_data; do
   if docker ps -q --filter volume="$volume" | grep -q .; then echo "$volume in use"; exit 1; fi
   docker volume create "$volume"
