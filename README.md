@@ -7,12 +7,12 @@ Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte
 ## Architektur
 
 - **Storefront** mit Next.js auf Vercel. Headcode liefert Inhalte, das PIM die Navigation und Shopify Preise und Checkout.
-- **Backend** mit unabhängigen Rust-Diensten auf Uncloud. PIM, Inventory und Order haben jeweils eine eigene Turso-Datenbank. Produktsync und Bestellabgleich laufen auch ohne Agent.
+- **Backend** mit unabhängigen Rust-Diensten auf Uncloud mit zentralem PostgreSQL 19. Auth und Hub nutzen eigene Datenbanken. Headcode, PIM, Inventory und Order haben jeweils ein Schema in `apps`. Jeder Dienst hat getrennte Rollen für Migration und Betrieb. Produktsync und Bestellabgleich laufen auch ohne Agent.
 - **MCP** verbindet den Agenten direkt mit den Diensten. Der Hub verwaltet Zugänge. Der Client wählt die Tools aus.
 
 ## Entwicklung
 
-`scripts/check.sh pim` prüft die App lokal. GitHub Actions prüft Pull Requests und baut nach dem Merge die geänderten Dienste. Der Operator startet das Deployment. Die Veröffentlichung im Hub folgt separat. [Review, Tests und Betrieb](docs/BETRIEB.md)
+Für die lokalen Rust-Tests braucht `TEST_DATABASE_URL` eine separate PostgreSQL-19-Testdatenbank mit dem Recht, Schemas anzulegen. `scripts/check.sh pim` prüft die App lokal. GitHub Actions prüft Pull Requests und baut nach dem Merge die geänderten Dienste. Der Operator startet das Deployment. Die Veröffentlichung im Hub folgt separat. [Review, Tests und Betrieb](docs/BETRIEB.md)
 
 ## Zugriff
 

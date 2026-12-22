@@ -40,15 +40,15 @@ include!("domain.rs");
 #[derive(Clone)]
 struct Service {
     db: Db,
-
-    data_dir: PathBuf,
     skills: Option<Arc<SkillCatalog>>,
 }
 
-#[derive(Serialize, JsonSchema)]
-struct BackupResult {
-    path: String,
-    size_bytes: u64,
+fn tool_error(error: anyhow::Error) -> ErrorData {
+    if error.is::<sqlx::Error>() {
+        mcp::internal(error)
+    } else {
+        mcp::refused(error.to_string())
+    }
 }
 
 #[tool_handler]
@@ -144,7 +144,7 @@ impl Service {
                 inventory_stock(&self.db, input)
                     .await
                     .map(Json)
-                    .map_err(|error| mcp::refused(error.to_string()))
+                    .map_err(tool_error)
             })
             .await
     }
@@ -165,7 +165,7 @@ impl Service {
                 inventory_reserve(&self.db, input)
                     .await
                     .map(Json)
-                    .map_err(|error| mcp::refused(error.to_string()))
+                    .map_err(tool_error)
             })
             .await
     }
@@ -186,31 +186,9 @@ impl Service {
                 inventory_release(&self.db, input)
                     .await
                     .map(Json)
-                    .map_err(|error| mcp::refused(error.to_string()))
+                    .map_err(tool_error)
             })
             .await
-    }
-    #[tool(
-        description = "Create a consistent online Turso backup snapshot using VACUUM INTO.",
-        annotations(read_only_hint = false)
-    )]
-    async fn backup_snapshot(
-        &self,
-        Extension(parts): Extension<Parts>,
-    ) -> Result<Json<BackupResult>, ErrorData> {
-        let (_caller, call) =
-            audit::begin(SERVICE_NAME, "backup_snapshot", AccessKind::Admin, &parts)?;
-        call.require_role(&["admin"])?;
-        call.run(async {
-            let ts = Utc::now().format("%Y%m%dT%H%M%SZ");
-            let dest = self.data_dir.join("backups").join(format!("snap-{ts}.db"));
-            let size_bytes = self.db.backup_to(&dest).await.map_err(mcp::internal)?;
-            Ok(Json(BackupResult {
-                path: dest.display().to_string(),
-                size_bytes,
-            }))
-        })
-        .await
     }
 }
 
@@ -222,9 +200,9 @@ fn env(name: &str, default: &str) -> String {
 async fn main() -> Result<()> {
     mcp::init_tracing("commerce_inventory=info,warn");
 
-    let data_dir = PathBuf::from(env("MSTACK_DATA_DIR", "./data"));
-    let db = Db::open(&data_dir.join("app.db").to_string_lossy()).await?;
-    db.migrate(MIGRATIONS).await?;
+    let Some(db) = db::open(MIGRATIONS).await? else {
+        return Ok(());
+    };
     if start(&db).await? {
         return Ok(());
     }
@@ -253,10 +231,6 @@ async fn main() -> Result<()> {
         events::spawn_worker(db.clone(), http.clone(), url, secret);
     }
 
-    if let Some(backup_cfg) = db::BackupConfig::from_env(data_dir.join("backups"), "app") {
-        db.spawn_backup_worker(backup_cfg);
-    }
-
     let mode = match env("MSTACK_SESSION_MODE", "stateless").as_str() {
         "stateful" => SessionMode::Stateful,
         _ => SessionMode::Stateless,
@@ -265,12 +239,9 @@ async fn main() -> Result<()> {
     let auth = Auth::new(SERVICE_NAME, &base_url, issuers.clone(), http.clone());
     let svc_db = db.clone();
 
-    let svc_dir = data_dir.clone();
     let mcp_routes = mcp::mcp_router(&base_url, auth, mode, move || {
         Ok(Service {
             db: svc_db.clone(),
-
-            data_dir: svc_dir.clone(),
             skills: catalog.clone(),
         })
     })?;

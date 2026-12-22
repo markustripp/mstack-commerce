@@ -4,6 +4,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  packages: read
 jobs:
   release:
     uses: ./.github/workflows/check.yml

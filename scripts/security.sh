@@ -42,7 +42,12 @@ for (const path of process.argv.slice(3)) {
   }
 }
 JS
-  for app in auth hub cms; do trivy image --platform linux/arm64 "$(scripts/image.sh "$app")" || status=1; done
+  for app in auth hub cms; do
+    image=$(scripts/image.sh "$app" --pinned)
+    docker save "$image" -o "$scratch/image.tar"
+    trivy image --input /scan/image.tar || status=1
+  done
+  trivy image --platform linux/arm64 "$(scripts/image.sh postgres)" || status=1
   for file in apps/*/Dockerfile; do
     docker build --pull --platform linux/arm64 -t commerce-audit:local "${file%/*}"
     docker save commerce-audit:local -o "$scratch/image.tar"

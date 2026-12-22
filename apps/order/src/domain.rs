@@ -3,10 +3,21 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use hmac::{Hmac, KeyInit, Mac};
 use http::{HeaderMap, StatusCode};
 use shopify::Admin;
-const MIGRATIONS:&[&str]=&[events::MIGRATION_SQL,"
-CREATE TABLE deliveries(id TEXT PRIMARY KEY,received TEXT NOT NULL);
-CREATE TABLE sales(order_id TEXT PRIMARY KEY,version TEXT NOT NULL,day TEXT NOT NULL,paid INTEGER NOT NULL,cancelled INTEGER NOT NULL,checked TEXT NOT NULL);
-CREATE TABLE lines(order_id TEXT NOT NULL,line_id TEXT NOT NULL,sku TEXT NOT NULL,qty INTEGER NOT NULL,refunded INTEGER NOT NULL,PRIMARY KEY(order_id,line_id));"];
+const MIGRATIONS: &[&str] = &[
+    events::MIGRATION_SQL,
+    "CREATE TABLE deliveries(id TEXT PRIMARY KEY, received TEXT NOT NULL);
+     CREATE TABLE sales(
+        order_id TEXT PRIMARY KEY, version TEXT NOT NULL, day TEXT NOT NULL,
+        paid INTEGER NOT NULL, cancelled INTEGER NOT NULL, checked TEXT NOT NULL
+     );
+     CREATE INDEX sales_day ON sales(day);
+     CREATE TABLE lines(
+        order_id TEXT REFERENCES sales, line_id TEXT, sku TEXT NOT NULL,
+        qty BIGINT NOT NULL, refunded BIGINT NOT NULL, PRIMARY KEY(order_id,line_id)
+     );",
+    "ALTER TABLE sales ADD COLUMN snapshot_hash BYTEA;",
+];
+
 #[derive(Deserialize, Serialize, JsonSchema)]
 struct Filter {
     date: Option<String>,
@@ -26,8 +37,11 @@ fn items(value: &Value) -> Result<&Vec<Value>> {
     value["nodes"].as_array().context("Missing order lines")
 }
 async fn save(db: &Db, order: &Value, delivery: Option<&str>) -> Result<()> {
+    use sha2::Digest;
+
     let id = order["id"].as_str().context("Missing order")?;
     let version = order["updatedAt"].as_str().context("Missing timestamp")?;
+    chrono::DateTime::parse_from_rfc3339(version)?;
     let day =
         chrono::DateTime::parse_from_rfc3339(order["createdAt"].as_str().context("Missing date")?)?
             .with_timezone(&chrono_tz::Europe::Vienna)
@@ -47,71 +61,75 @@ async fn save(db: &Db, order: &Value, delivery: Option<&str>) -> Result<()> {
         }
     }
     let now = Utc::now().to_rfc3339();
-    let c = db.connect()?;
-    db::transaction(&c, anyhow::Error::from, || async {
-        if let Some(key) = delivery
-            && c.execute(
-                "INSERT OR IGNORE INTO deliveries VALUES(?1,?2)",
-                (key, now.as_str()),
-            )
+    let mut tx = db.begin().await?;
+    if let Some(key) = delivery
+        && sqlx::query("INSERT INTO deliveries VALUES($1,$2) ON CONFLICT DO NOTHING")
+            .bind(key)
+            .bind(&now)
+            .execute(&mut *tx)
             .await?
-                == 0
-        {
-            return Ok(());
-        }
-        if c.query(
-            "SELECT 1 FROM sales WHERE order_id=?1 AND version>?2",
-            (id, version),
-        )
-        .await?
-        .next()
-        .await?
-        .is_some()
-        {
-            return Ok(());
-        }
-        c.execute(
-            "INSERT OR REPLACE INTO sales VALUES(?1,?2,?3,?4,?5,?6)",
-            (
-                id,
-                version,
-                day.as_str(),
-                paid as i64,
-                cancelled as i64,
-                now.as_str(),
-            ),
-        )
+            .rows_affected()
+            == 0
+    {
+        tx.commit().await?;
+        return Ok(());
+    }
+
+    // The upsert serializes replacement of the lines for this order, including
+    // races between a webhook and the scheduled reconciliation. Two changes
+    // can share a timestamp. Ignore an identical snapshot, not the second change.
+    let hash = sha2::Sha256::digest(serde_json::to_vec(order)?);
+    let saved = sqlx::query(
+        "INSERT INTO sales(order_id, version, day, paid, cancelled, checked, snapshot_hash)
+         VALUES($1,$2,$3,$4,$5,$6,$7)
+         ON CONFLICT (order_id) DO UPDATE SET
+            version=EXCLUDED.version, day=EXCLUDED.day, paid=EXCLUDED.paid,
+            cancelled=EXCLUDED.cancelled, checked=EXCLUDED.checked, snapshot_hash=EXCLUDED.snapshot_hash
+         WHERE sales.version::timestamptz <= EXCLUDED.version::timestamptz
+           AND sales.snapshot_hash IS DISTINCT FROM EXCLUDED.snapshot_hash",
+    )
+    .bind(id)
+    .bind(version)
+    .bind(&day)
+    .bind(i32::from(paid))
+    .bind(i32::from(cancelled))
+    .bind(now)
+    .bind(hash.as_slice())
+    .execute(&mut *tx)
+    .await?;
+    if saved.rows_affected() == 0 {
+        tx.commit().await?;
+        return Ok(());
+    }
+    sqlx::query("DELETE FROM lines WHERE order_id=$1")
+        .bind(id)
+        .execute(&mut *tx)
         .await?;
-        c.execute("DELETE FROM lines WHERE order_id=?1", [id])
+    for l in items(&order["lineItems"])? {
+        let line = l["id"].as_str().context("Missing line ID")?;
+        let sku = l["sku"].as_str().unwrap_or("unknown");
+        let qty = l["quantity"].as_i64().context("Missing quantity")?;
+        sqlx::query("INSERT INTO lines VALUES($1,$2,$3,$4,$5)")
+            .bind(id)
+            .bind(line)
+            .bind(sku)
+            .bind(qty)
+            .bind(refunds.get(line).copied().unwrap_or_default())
+            .execute(&mut *tx)
             .await?;
-        for l in items(&order["lineItems"])? {
-            let line = l["id"].as_str().context("Missing line ID")?;
-            let sku = l["sku"].as_str().unwrap_or("unknown");
-            let qty = l["quantity"].as_i64().context("Missing quantity")?;
-            c.execute(
-                "INSERT INTO lines VALUES(?1,?2,?3,?4,?5)",
-                (
-                    id,
-                    line,
-                    sku,
-                    qty,
-                    refunds.get(line).copied().unwrap_or_default(),
-                ),
-            )
-            .await?;
-        }
-        let event = events::emit(
-            &c,
-            "commerce-order",
-            "sales.updated",
-            None,
-            json!({"day":day}),
-        )
-        .await?;
-        tracing::info!(id=%event.id,"sales updated");
-        Ok(())
-    })
-    .await
+    }
+    let event = events::emit(
+        &mut tx,
+        SERVICE_NAME,
+        "sales.updated",
+        None,
+        json!({"day":day}),
+    )
+    .await?;
+    tx.commit().await?;
+    events::wake();
+    tracing::info!(id=%event.id,"sales updated");
+    Ok(())
 }
 fn valid(secret: &str, body: &[u8], signature: &str) -> bool {
     if secret.is_empty() {
@@ -158,13 +176,10 @@ async fn webhook(State(db): State<Db>, headers: HeaderMap, body: Bytes) -> Statu
         return StatusCode::BAD_REQUEST;
     };
     let result: Result<()> = async {
-        if db
-            .connect()?
-            .query("SELECT 1 FROM deliveries WHERE id=?1", [key])
+        if sqlx::query_scalar::<_, bool>("SELECT EXISTS(SELECT FROM deliveries WHERE id=$1)")
+            .bind(key)
+            .fetch_one(&db)
             .await?
-            .next()
-            .await?
-            .is_some()
         {
             return Ok(());
         }
@@ -190,12 +205,18 @@ async fn order_report(db: &Db, input: Filter) -> Result<Value> {
     if !day.is_empty() {
         chrono::NaiveDate::parse_from_str(&day, "%Y-%m-%d")?;
     }
-    let c = db.connect()?;
-    let mut rows=c.query("SELECT sku,SUM(qty),SUM(qty*paid),SUM(qty*cancelled),SUM(refunded),MAX(checked) FROM lines JOIN sales USING(order_id) WHERE day=?1 OR ?1='' GROUP BY sku ORDER BY sku",[day.as_str()]).await?;
-    let mut totals = vec![];
-    while let Some(r) = rows.next().await? {
-        totals.push(json!({"sku":r.get::<String>(0)?,"ordered":r.get::<i64>(1)?,"paid":r.get::<i64>(2)?,"cancelled":r.get::<i64>(3)?,"refunded":r.get::<i64>(4)?,"checked":r.get::<String>(5)?}));
-    }
+    let rows = sqlx::query_as::<_, (String, i64, i64, i64, i64, String)>(
+        "SELECT sku, SUM(qty)::bigint, SUM(qty*paid)::bigint, SUM(qty*cancelled)::bigint,
+                SUM(refunded)::bigint, MAX(checked)
+         FROM lines JOIN sales USING(order_id)
+         WHERE day=$1 OR $1='' GROUP BY sku ORDER BY sku",
+    )
+    .bind(&day)
+    .fetch_all(db)
+    .await?;
+    let totals=rows.into_iter().map(|(sku, ordered, paid, cancelled, refunded, checked)| {
+        json!({"sku":sku,"ordered":ordered,"paid":paid,"cancelled":cancelled,"refunded":refunded,"checked":checked})
+    }).collect::<Vec<_>>();
     Ok(json!({"date":day,"zone":"Europe/Vienna","totals":totals}))
 }
 async fn order_reconcile(db: &Db, input: Window) -> Result<Value> {
@@ -252,18 +273,34 @@ mod tests {
     use super::*;
     #[tokio::test]
     async fn duplicates_cancellation_and_refunds() -> Result<()> {
-        let db = Db::open(":memory:").await?;
-        db.migrate(MIGRATIONS).await?;
+        let db = db::test_db(MIGRATIONS).await?;
         let mut order = json!({"id":"gid://shopify/Order/1","createdAt":"2026-07-12T23:15:00Z","updatedAt":"2026-07-12T23:15:00Z","displayFinancialStatus":"PAID","lineItems":{"nodes":[{"id":"a","quantity":2,"sku":"COM0031-A"}]},"refunds":[]});
-        save(&db, &order, Some("a")).await?;
-        save(&db, &order, Some("a")).await?;
+        tokio::try_join!(save(&db, &order, Some("a")), save(&db, &order, Some("a")))?;
+        save(&db, &order, None).await?;
+        assert_eq!(
+            sqlx::query_scalar::<_, i64>("SELECT count(*) FROM outbox")
+                .fetch_one(&db)
+                .await?,
+            1
+        );
         let old = order.clone();
         order["refunds"] =
             json!([{"refundLineItems":{"nodes":[{"lineItem":{"id":"a"},"quantity":1}]}}]);
+        // A refund can arrive at the same timestamp as the original order.
+        save(&db, &order, Some("refund")).await?;
+        assert_eq!(
+            sqlx::query_scalar::<_, i64>("SELECT refunded FROM lines")
+                .fetch_one(&db)
+                .await?,
+            1
+        );
         order["cancelledAt"] = json!("2026-07-13T00:15:00Z");
         order["updatedAt"] = order["cancelledAt"].clone();
-        save(&db, &order, None).await?;
-        save(&db, &old, Some("late")).await?;
+        tokio::try_join!(save(&db, &order, None), save(&db, &old, Some("late")))?;
+        // A differently formatted UTC offset must not override a newer snapshot.
+        let mut delayed = old;
+        delayed["updatedAt"] = json!("2026-07-13T01:15:00+02:00");
+        save(&db, &delayed, Some("delayed")).await?;
         let r = order_report(
             &db,
             Filter {

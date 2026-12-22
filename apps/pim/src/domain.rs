@@ -1,9 +1,24 @@
 mod sync;
 use std::collections::BTreeSet;
-const MIGRATIONS:&[&str]=&[events::MIGRATION_SQL,"CREATE TABLE products(id TEXT PRIMARY KEY,draft TEXT NOT NULL,approved TEXT, pending INTEGER NOT NULL DEFAULT 0, result TEXT, error TEXT, retry INTEGER NOT NULL DEFAULT 0);
- CREATE TABLE navigation(id INTEGER PRIMARY KEY, tree TEXT NOT NULL,pending INTEGER NOT NULL DEFAULT 0);"];
-// A single worker owns this database and serializes releases with Shopify writes.
-static WRITER: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+use std::time::Duration;
+use tokio::sync::Notify;
+
+const MIGRATIONS: &[&str] = &[
+    events::MIGRATION_SQL,
+    "
+CREATE TABLE products (
+    id TEXT PRIMARY KEY, draft TEXT NOT NULL, approved TEXT,
+    pending INTEGER NOT NULL DEFAULT 0, result TEXT, error TEXT,
+    retry BIGINT NOT NULL DEFAULT 0
+);
+CREATE INDEX queued_products ON products(id) WHERE pending=1;
+CREATE TABLE navigation (
+    id INTEGER PRIMARY KEY CHECK(id=1), tree TEXT NOT NULL, pending INTEGER NOT NULL DEFAULT 0,
+    sync_until BIGINT NOT NULL DEFAULT 0
+);",
+];
+static SYNC: Notify = Notify::const_new();
+
 #[derive(Deserialize, Serialize)]
 struct Category {
     id: String,
@@ -93,45 +108,45 @@ impl Product {
         Ok(())
     }
 }
-async fn tree(c: &turso::Connection) -> Result<Vec<Category>> {
-    let row = c
-        .query("SELECT tree FROM navigation", ())
-        .await?
-        .next()
-        .await?
-        .context("No navigation")?;
-    Ok(serde_json::from_str(&row.get::<String>(0)?)?)
+async fn tree(db: &Db) -> Result<Vec<Category>> {
+    let json: String = sqlx::query_scalar("SELECT tree FROM navigation")
+        .fetch_one(db)
+        .await?;
+    Ok(serde_json::from_str(&json)?)
 }
-async fn draft(c: &turso::Connection, id: &str) -> Result<Product> {
-    let row = c
-        .query("SELECT draft FROM products WHERE id=?1", [id])
-        .await?
-        .next()
+
+async fn draft(db: &Db, id: &str) -> Result<(Product, String)> {
+    let json: String = sqlx::query_scalar("SELECT draft FROM products WHERE id=$1")
+        .bind(id)
+        .fetch_optional(db)
         .await?
         .context("Product not found")?;
-    Ok(serde_json::from_str(&row.get::<String>(0)?)?)
+    Ok((serde_json::from_str(&json)?, json))
 }
+
 async fn pim_catalog(db: &Db, input: Filter) -> Result<Value> {
-    let c = db.connect()?;
-    let nav = tree(&c).await?;
-    let q = input.query.unwrap_or_default().to_lowercase();
-    let mut rows=c.query("SELECT draft,pending,COALESCE(result,'null'),COALESCE(error,''), COALESCE(approved,'') FROM products ORDER BY id",()).await?;
-    let mut items = vec![];
-    while let Some(row) = rows.next().await? {
-        let text = row.get::<String>(0)?;
-        if !text.to_lowercase().contains(&q) {
-            continue;
-        }
+    let nav = tree(db).await?;
+    let rows = sqlx::query_as::<_, (String, bool, String, String, bool)>(
+        "SELECT draft, pending=1, COALESCE(result,'null'), COALESCE(error,''),
+                draft IS DISTINCT FROM approved
+         FROM products WHERE strpos(lower(draft),lower($1)) > 0 ORDER BY id",
+    )
+    .bind(input.query.unwrap_or_default())
+    .fetch_all(db)
+    .await?;
+    let mut items = Vec::with_capacity(rows.len());
+    for (text, pending, shopify, error, unreleased) in rows {
         let p: Product = serde_json::from_str(&text)?;
-        let result: Value = serde_json::from_str(&row.get::<String>(2)?)?;
-        items.push(json!({"product":p,"tags":p.tags(&nav)?,"issue":p.ready(&nav).err().map(|e|e.to_string()),"pending":row.get::<i64>(1)?==1,"shopify":result,"error":row.get::<String>(3)?,"unreleased":text!=row.get::<String>(4)?}))
+        let result: Value = serde_json::from_str(&shopify)?;
+        items.push(json!({
+            "product":p, "tags":p.tags(&nav)?, "issue":p.ready(&nav).err().map(|e|e.to_string()),
+            "pending":pending, "shopify":result, "error":error, "unreleased":unreleased
+        }));
     }
     Ok(json!({"tree":nav,"items":items}))
 }
 async fn pim_edit(db: &Db, input: Edit) -> Result<Value> {
-    let _guard = WRITER.lock().await;
-    let c = db.connect()?;
-    let mut p = draft(&c, &input.id).await?;
+    let (mut p, original) = draft(db, &input.id).await?;
     if let Some(title) = input.title {
         ensure!(
             !title.trim().is_empty() && title.len() < 150,
@@ -149,7 +164,7 @@ async fn pim_edit(db: &Db, input: Edit) -> Result<Value> {
     if let Some(ids) = input.categories {
         p.categories = ids;
     }
-    let nav = tree(&c).await?;
+    let nav = tree(db).await?;
     p.tags(&nav)?;
     if std::env::var("SHOPIFY_API_KEY").is_ok() && !p.room.is_empty() {
         ensure!(
@@ -165,32 +180,48 @@ async fn pim_edit(db: &Db, input: Edit) -> Result<Value> {
             "Missing room image"
         );
     }
-    c.execute(
-        "UPDATE products SET draft=?1 WHERE id=?2",
-        (serde_json::to_string(&p)?, input.id),
-    )
-    .await?;
+    let saved = sqlx::query("UPDATE products SET draft=$1 WHERE id=$2 AND draft=$3")
+        .bind(serde_json::to_string(&p)?)
+        .bind(input.id)
+        .bind(original)
+        .execute(db)
+        .await?;
+    ensure!(
+        saved.rows_affected() == 1,
+        "Product changed. Reload before editing."
+    );
     Ok(json!({"draft":p,"issue":p.ready(&nav).err().map(|e|e.to_string())}))
 }
+
 async fn pim_release(db: &Db, input: Release) -> Result<Value> {
-    let _guard = WRITER.lock().await;
-    let c = db.connect()?;
-    let mut p = draft(&c, &input.id).await?;
+    let (mut p, original) = draft(db, &input.id).await?;
     if input.online {
-        p.ready(&tree(&c).await?)?;
+        p.ready(&tree(db).await?)?;
     }
     p.online = input.online;
-    c.execute(
-        "UPDATE products SET draft=?1,approved=?1,pending=1,error=NULL,retry=0 WHERE id=?2",
-        (serde_json::to_string(&p)?, input.id),
+    let saved = sqlx::query(
+        "UPDATE products SET draft=$1,approved=$1,pending=1,error=NULL,retry=0
+         WHERE id=$2 AND draft=$3",
     )
+    .bind(serde_json::to_string(&p)?)
+    .bind(input.id)
+    .bind(original)
+    .execute(db)
     .await?;
+    ensure!(
+        saved.rows_affected() == 1,
+        "Product changed. Review it again before release."
+    );
+    SYNC.notify_one();
     Ok(json!({"queued":p.id,"online":p.online}))
 }
+
 async fn pim_category(db: &Db, input: Move) -> Result<Value> {
-    let _guard = WRITER.lock().await;
-    let c = db.connect()?;
-    let mut nav = tree(&c).await?;
+    let mut tx = db.begin().await?;
+    let previous: String = sqlx::query_scalar("SELECT tree FROM navigation FOR UPDATE")
+        .fetch_one(&mut *tx)
+        .await?;
+    let mut nav: Vec<Category> = serde_json::from_str(&previous)?;
     let node = nav
         .iter_mut()
         .find(|n| n.id == input.id)
@@ -207,142 +238,174 @@ async fn pim_category(db: &Db, input: Move) -> Result<Value> {
         node.parent = Some(parent);
     }
     path(&nav, &input.id)?;
-    db::transaction(&c, anyhow::Error::from, || async {
-        c.execute(
-            "UPDATE navigation SET tree=?1,pending=1",
-            [serde_json::to_string(&nav)?],
-        )
+    sqlx::query("UPDATE navigation SET tree=$1,pending=1")
+        .bind(serde_json::to_string(&nav)?)
+        .execute(&mut *tx)
         .await?;
-        let mut rows = c
-            .query(
-                "SELECT approved FROM products WHERE approved IS NOT NULL",
-                (),
-            )
-            .await?;
-        let mut ids = vec![];
-        while let Some(r) = rows.next().await? {
-            let p: Product = serde_json::from_str(&r.get::<String>(0)?)?;
-            if p.online && p.tags(&nav)?.contains(&input.id) {
-                ids.push(p.id)
-            }
+    let products = sqlx::query_scalar::<_, String>(
+        "SELECT approved FROM products WHERE approved IS NOT NULL ORDER BY id",
+    )
+    .fetch_all(&mut *tx)
+    .await?;
+    let mut ids = vec![];
+    for approved in products {
+        let p: Product = serde_json::from_str(&approved)?;
+        if p.online && p.tags(&nav)?.contains(&input.id) {
+            ids.push(p.id)
         }
-        drop(rows);
-        for id in &ids {
-            c.execute(
-                "UPDATE products SET pending=1,retry=0 WHERE id=?1",
-                [id.as_str()],
-            )
-            .await?;
-        }
-        notify(&c, "navigation.changed").await?;
-        Ok(json!({"queued":ids}))
-    })
-    .await
+    }
+    sqlx::query("UPDATE products SET pending=1,retry=0 WHERE id=ANY($1)")
+        .bind(&ids)
+        .execute(&mut *tx)
+        .await?;
+    notify(&mut tx, "navigation.changed").await?;
+    tx.commit().await?;
+    events::wake();
+    SYNC.notify_one();
+    Ok(json!({"queued":ids}))
 }
-async fn notify(c: &turso::Connection, topic: &str) -> Result<()> {
+
+async fn notify(c: &mut sqlx::PgConnection, topic: &str) -> Result<()> {
     let event = events::emit(c, &env("MSTACK_URL", "local"), topic, None, json!({})).await?;
     tracing::info!(id=%event.id,topic,"cache event");
     Ok(())
 }
+
+// One Shopify sync per store. The lease survives a process restart and expires
+// after the network timeout. All HTTP work happens outside transactions.
+#[derive(sqlx::FromRow)]
+struct Job {
+    tree: String,
+    approved: Option<String>,
+    sync_until: i64,
+}
+
+async fn claim(db: &Db) -> Result<Option<Job>> {
+    Ok(sqlx::query_as(
+        "WITH next AS (
+           SELECT approved FROM products WHERE pending=1 AND retry<=EXTRACT(EPOCH FROM now())
+           ORDER BY id LIMIT 1
+         )
+         UPDATE navigation SET sync_until=EXTRACT(EPOCH FROM now())::bigint+330
+         WHERE sync_until<=EXTRACT(EPOCH FROM now()) AND (pending=1 OR EXISTS(SELECT FROM next))
+         RETURNING tree, CASE WHEN pending=0 THEN (SELECT approved FROM next) END AS approved, sync_until"
+    ).fetch_optional(db).await?)
+}
+
 async fn step(db: &Db) -> Result<bool> {
-    let _guard = WRITER.lock().await;
-    let c = db.connect()?;
-    if c.query("SELECT 1 FROM navigation WHERE pending=1", ())
-        .await?
-        .next()
-        .await?
-        .is_some()
-    {
-        sync::collections(&shopify::Admin::new().await?, &tree(&c).await?).await?;
-        c.execute("UPDATE navigation SET pending=0", ()).await?;
-        return Ok(true);
-    }
-    let row = c
-        .query(
-            "SELECT approved FROM products WHERE pending=1 AND retry<=?1 ORDER BY id LIMIT 1",
-            [Utc::now().timestamp()],
-        )
-        .await?
-        .next()
-        .await?;
-    let Some(row) = row else { return Ok(false) };
-    let p: Product = serde_json::from_str(&row.get::<String>(0)?)?;
-    let result = sync::product(&shopify::Admin::new().await?, &p, &tree(&c).await?).await;
-    match result {
-        Ok(value) => {
-            tracing::info!(id=%p.id,"catalog synced");
-            db::transaction(&c, anyhow::Error::from, || async {
-                c.execute(
-                    "UPDATE products SET pending=0,result=?1,error=NULL WHERE id=?2",
-                    (value.to_string(), p.id.as_str()),
-                )
-                .await?;
-                notify(&c, "product.changed").await
-            })
-            .await?
+    let Some(job) = claim(db).await? else {
+        return Ok(false);
+    };
+    let nav: Vec<Category> = serde_json::from_str(&job.tree)?;
+    let product: Option<Product> = job
+        .approved
+        .as_deref()
+        .map(serde_json::from_str)
+        .transpose()?;
+    let sync = async {
+        let api = shopify::Admin::new().await?;
+        if let Some(p) = &product {
+            sync::product(&api, p, &nav).await
+        } else {
+            sync::collections(&api, &nav).await?;
+            Ok(Value::Null)
         }
-        Err(e) => {
-            c.execute(
-                "UPDATE products SET error=?1,retry=?2 WHERE id=?3",
-                (e.to_string(), Utc::now().timestamp() + 120, p.id),
-            )
-            .await?;
-            return Err(e);
-        }
-    }
+    };
+    let result = tokio::time::timeout(Duration::from_secs(300), sync).await?;
+    finish(db, job, product, result).await?;
     Ok(true)
 }
+
+async fn finish(db: &Db, job: Job, product: Option<Product>, result: Result<Value>) -> Result<()> {
+    let mut tx = db.begin().await?;
+    // A newer release or hierarchy change must remain queued.
+    let current = sqlx::query_scalar::<_, bool>(
+        "UPDATE navigation SET sync_until=0,
+           pending=CASE WHEN tree=$1 AND $2 THEN 0 ELSE pending END
+         WHERE sync_until=$3 RETURNING tree=$1",
+    )
+    .bind(&job.tree)
+    .bind(product.is_none() && result.is_ok())
+    .bind(job.sync_until)
+    .fetch_optional(&mut *tx)
+    .await?;
+    if current == Some(true)
+        && let Some(p) = product
+    {
+        match &result {
+            Ok(value) => {
+                let saved = sqlx::query(
+                    "UPDATE products SET pending=0,result=$1,error=NULL
+                     WHERE id=$2 AND approved=$3",
+                )
+                .bind(value.to_string())
+                .bind(&p.id)
+                .bind(job.approved)
+                .execute(&mut *tx)
+                .await?;
+                if saved.rows_affected() == 1 {
+                    notify(&mut tx, "product.changed").await?;
+                }
+            }
+            Err(error) => {
+                sqlx::query("UPDATE products SET error=$1,retry=$2 WHERE id=$3 AND approved=$4")
+                    .bind(error.to_string())
+                    .bind(Utc::now().timestamp() + 120)
+                    .bind(&p.id)
+                    .bind(job.approved)
+                    .execute(&mut *tx)
+                    .await?;
+            }
+        }
+    }
+    tx.commit().await?;
+    events::wake();
+    result.map(|_| ())
+}
+
 fn routes(db: Db) -> Router {
     Router::new().route(
         "/navigation",
         get(move || async move {
-            let c = db
-                .connect()
-                .map_err(|_| http::StatusCode::INTERNAL_SERVER_ERROR)?;
-            tree(&c)
+            tree(&db)
                 .await
                 .map(axum::Json)
                 .map_err(|_| http::StatusCode::INTERNAL_SERVER_ERROR)
         }),
     )
 }
+
 async fn init(db: &Db) -> Result<()> {
-    let c = db.connect()?;
-    if c.query("SELECT 1 FROM navigation", ())
-        .await?
-        .next()
-        .await?
-        .is_none()
-    {
-        let catalog: Catalog = serde_json::from_str(include_str!("catalog.json"))?;
-        db::transaction(&c, anyhow::Error::from, || async {
-            c.execute(
-                "INSERT INTO navigation VALUES(1,?1,0)",
-                [serde_json::to_string(&catalog.tree)?],
-            )
+    let catalog: Catalog = serde_json::from_str(include_str!("catalog.json"))?;
+    let mut tx = db.begin().await?;
+    let created =
+        sqlx::query("INSERT INTO navigation(id,tree) VALUES(1,$1) ON CONFLICT DO NOTHING")
+            .bind(serde_json::to_string(&catalog.tree)?)
+            .execute(&mut *tx)
             .await?;
-            for p in &catalog.products {
-                c.execute(
-                    "INSERT INTO products(id,draft) VALUES(?1,?2)",
-                    (p.id.as_str(), serde_json::to_string(p)?),
-                )
+    if created.rows_affected() == 1 {
+        for p in catalog.products {
+            sqlx::query("INSERT INTO products(id,draft) VALUES($1,$2)")
+                .bind(&p.id)
+                .bind(serde_json::to_string(&p)?)
+                .execute(&mut *tx)
                 .await?;
-            }
-            Ok(())
-        })
-        .await?;
+        }
     }
+    tx.commit().await?;
     Ok(())
 }
+
 async fn start(db: &Db) -> Result<bool> {
     init(db).await?;
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["launch-catalog"] {
-        let c = db.connect()?;
         let catalog: Catalog = serde_json::from_str(include_str!("catalog.json"))?;
-        c.execute("UPDATE navigation SET pending=1", ()).await?;
+        sqlx::query("UPDATE navigation SET pending=1")
+            .execute(db)
+            .await?;
         for p in catalog.products {
-            let current = draft(&c, &p.id).await?;
+            let (current, _) = draft(db, &p.id).await?;
             if current.online {
                 continue;
             }
@@ -393,7 +456,10 @@ async fn start(db: &Db) -> Result<bool> {
                     Ok(false) => (),
                     Err(error) => tracing::warn!(%error,"Shopify sync"),
                 }
-                tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+                tokio::select! {
+                    _=SYNC.notified()=>{},
+                    _=tokio::time::sleep(Duration::from_secs(30))=>{},
+                }
             }
         });
     }
@@ -404,12 +470,10 @@ mod tests {
     use super::*;
     #[tokio::test]
     async fn role_readiness_and_hierarchy() -> Result<()> {
-        let db = Db::open(":memory:").await?;
-        db.migrate(MIGRATIONS).await?;
+        let db = db::test_db(MIGRATIONS).await?;
         init(&db).await?;
         let service = Service {
             db: db.clone(),
-            data_dir: PathBuf::new(),
             skills: None,
         };
         let (mut parts, _) = http::Request::new(()).into_parts();
@@ -450,9 +514,8 @@ mod tests {
         assert!(pim_release(&db, request()).await.is_err());
         pim_edit(&db, edit("R07")).await?;
         pim_release(&db, request()).await?;
-        let c = db.connect()?;
-        let sven = draft(&c, "COM0037").await?;
-        assert_eq!(sven.tags(&tree(&c).await?)?.len(), 6);
+        let (sven, _) = draft(&db, "COM0037").await?;
+        assert_eq!(sven.tags(&tree(&db).await?)?.len(), 6);
         let change = |parent: &str| Move {
             id: "pimcat120".into(),
             label: Some("Dining".into()),
@@ -463,8 +526,29 @@ mod tests {
             pim_category(&db, change("pimcat200")).await?["queued"],
             json!(["COM0031"])
         );
-        let tags = draft(&c, "COM0031").await?.tags(&tree(&c).await?)?;
+        let tags = draft(&db, "COM0031").await?.0.tags(&tree(&db).await?)?;
         assert!(!tags.contains("pimcat100") && tags.contains("pimcat200"));
+        let (a, b) = tokio::try_join!(claim(&db), claim(&db))?;
+        assert_ne!(a.is_some(), b.is_some());
+        let nav_job = a.or(b).unwrap();
+        assert!(nav_job.approved.is_none());
+        finish(&db, nav_job, None, Ok(Value::Null)).await?;
+        let old = claim(&db).await?.unwrap();
+        let old_product = serde_json::from_str(old.approved.as_deref().unwrap())?;
+        pim_release(
+            &db,
+            Release {
+                online: false,
+                ..request()
+            },
+        )
+        .await?;
+        finish(&db, old, Some(old_product), Ok(json!({"published":true}))).await?;
+        let retry = claim(&db).await?.unwrap();
+        let updated: Product = serde_json::from_str(retry.approved.as_deref().unwrap())?;
+        assert!(!updated.online);
+        finish(&db, retry, Some(updated), Ok(json!({"published":false}))).await?;
+        assert!(claim(&db).await?.is_none());
         Ok(())
     }
 }
@@ -501,17 +585,20 @@ async fn missed_navigation_hook_is_retried() -> Result<()> {
     tokio::spawn(async move {
         let _ = axum::serve(listener, receiver).await;
     });
-    let db = Db::open(":memory:").await?;
-    db.migrate(MIGRATIONS).await?;
-    let c = db.connect()?;
-    notify(&c, "navigation.changed").await?;
-    events::spawn_worker(db, mcp::http_client()?, url, "test".into());
-    for _ in 0..60 {
-        if c.query("SELECT 1 FROM outbox WHERE delivered_at IS NOT NULL", ())
-            .await?
-            .next()
-            .await?
-            .is_some()
+    let db = db::test_db(MIGRATIONS).await?;
+    notify(&mut *db.acquire().await?, "navigation.changed").await?;
+    events::spawn_worker(db.clone(), mcp::http_client()?, url, "test".into());
+    for _ in 0..100 {
+        // Advance the failed delivery's retry deadline without a 30-second sleep.
+        if sqlx::query("UPDATE outbox SET retry_at=NULL WHERE attempts=1 AND last_error IS NOT NULL AND retry_at IS NOT NULL")
+            .execute(&db).await?.rows_affected()==1 {
+            events::wake();
+        }
+        if sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT FROM outbox WHERE delivered_at IS NOT NULL)",
+        )
+        .fetch_one(&db)
+        .await?
         {
             assert_eq!(n.load(Ordering::SeqCst), 2);
             return Ok(());

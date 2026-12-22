@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  packages: read
 jobs:
   audit:
     runs-on: ubuntu-24.04-arm
@@ -14,4 +15,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Pull pinned upstream images
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: scripts/pull-images.sh
       - run: scripts/security.sh daily
