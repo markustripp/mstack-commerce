@@ -2,7 +2,14 @@
 
 ## Installation
 
-Die öffentliche Website liegt im Vercel-Projekt `commerce-shopify` unter `apps/shopify`. Sie benötigt `STOREFRONT_KEY`, `PIM_SECRET` und `CMS_SECRET`. Für die lokale Entwicklung diese Werte für den Prozess bereitstellen und in der App `pnpm install --frozen-lockfile` und `pnpm dev` ausführen. Die App verwendet die veröffentlichten Demo-Daten.
+Die Storefront liegt im Vercel-Projekt `commerce-shopify` unter `apps/shopify`. Next.js lädt den Katalog schon beim Build.
+
+| Umgebung | Benötigte Variablen |
+| --- | --- |
+| Preview und lokale Entwicklung | `STOREFRONT_KEY` für den [öffentlichen Shopify-Katalogzugriff](https://shopify.dev/docs/api/storefront/latest) |
+| Production | Zusätzlich `PIM_SECRET` und `CMS_SECRET` für signierte Cache-Aktualisierungen |
+
+Lokal `STOREFRONT_KEY` für den Prozess setzen und in der App `pnpm install --frozen-lockfile` und `pnpm dev` ausführen. Die App verwendet die veröffentlichten Demo-Daten. Ohne die Signaturschlüssel bleiben die Webhooks gesperrt.
 
 Der Uncloud-Kontext `commerce` läuft auf einer eigenen ARM64-VM. PostgreSQL 19 ist nur im internen Docker-Netz erreichbar. Die Daten des Entwicklungsservers bleiben getrennt.
 
