@@ -1,6 +1,7 @@
 // Adapted from the Headcode MCP smoke client. Only localhost and disposable storage.
 import { createHash, randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
+import { snapshot } from "./snapshot.mjs";
 
 const email = "test@commerce.local";
 const authLogFile = "/tmp/auth-log";
@@ -226,6 +227,10 @@ check(
 );
 await assign("admin");
 const editor = await connect(3123);
+for (const [port, client] of [[3123, editor], [3124, await connect(3124)], [3125, await connect(3125)]]) {
+  const backup = await snapshot("http://localhost:" + port + "/mcp", client.token);
+  check(statSync(backup.path).size === backup.size_bytes, "verified deployment snapshot " + port);
+}
 const edit = (room) => editor.call("pim_edit", { id: "COM0031", room });
 const release = () => editor.call("pim_release", { id: "COM0031", online: true });
 await edit("");

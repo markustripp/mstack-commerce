@@ -1,3 +1,7 @@
 ignoredOptionalDependencies:
   - "@mongodb-js/zstd"
   - node-liblzma
+
+# Hydrogen pins 7.0.6. Remove when the upstream pin is updated.
+overrides:
+  "@shopify/hydrogen>cross-spawn@7.0.6": 7.1.2

@@ -1,0 +1,2 @@
+# compose.yaml pins the public mstack-auth image to its Git commit.
+a0c3ea66b2357356f14a842bc5912ae7557c65a2:compose.yaml:generic-api-key:10

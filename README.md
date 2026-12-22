@@ -10,6 +10,10 @@ Der Möbelshop FORMRAUM zeigt, wie ein Agent Produktdaten, redaktionelle Inhalte
 - **Backend** mit unabhängigen Rust-Diensten auf Uncloud. PIM, Inventory und Order haben jeweils eine eigene Turso-Datenbank. Produktsync und Bestellabgleich laufen auch ohne Agent.
 - **MCP** verbindet den Agenten direkt mit den Diensten. Der Hub verwaltet Zugänge. Der Client wählt die Tools aus.
 
+## Entwicklung
+
+`scripts/check.sh pim` prüft die App lokal. GitHub Actions prüft Pull Requests und baut nach dem Merge die geänderten Dienste. Der Operator startet das Deployment. Die Veröffentlichung im Hub folgt separat. [Review, Tests und Betrieb](docs/BETRIEB.md)
+
 ## Zugriff
 
 - **Hub** verwaltet den Katalog und die Rollenpakete. Für die vorbelegten Dienste PIM, Inventory und Order gibt das Paket `commerce-admin` die Admin-Rechte. Eine neue Person kann es mit einer Hub-Einladung erhalten. Nach Rollenänderungen den jeweiligen Dienst neu verbinden.
@@ -51,3 +55,7 @@ Der Agent ruft die Dienste direkt auf. PIM, Inventory und Order prüfen die Roll
 ## Betrieb und Tests
 
 Siehe [Betrieb und Abnahme](docs/BETRIEB.md). [Der ursprüngliche Fahrplan](docs/PLAN.md) hält auch die späteren Experimente fest.
+
+## Lizenz
+
+Der eigene Code, die Beispieldaten und die 114 mit [Mitsuba](scripts/render.py) erzeugten Katalogbilder stehen unter der [MIT-Lizenz](LICENSE). Für den übernommenen Code gelten zusätzlich die MIT-Hinweise für [Vercel Shop](apps/shopify/LICENSE-VERCEL-SHOP) und [shadcn/ui](LICENSE-SHADCN). Der Shop enthält keine Bilder oder Theme-Dateien aus Hyper.

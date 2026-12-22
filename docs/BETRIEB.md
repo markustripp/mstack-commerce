@@ -4,7 +4,7 @@
 
 Die öffentliche Website liegt im Vercel-Projekt `commerce-shopify` unter `apps/shopify`. Sie benötigt `STOREFRONT_KEY`, `PIM_SECRET` und `CMS_SECRET`. Für die lokale Entwicklung diese Werte für den Prozess bereitstellen und in der App `pnpm install --frozen-lockfile` und `pnpm dev` ausführen. Die App verwendet die veröffentlichten Demo-Daten.
 
-Der Uncloud-Kontext heißt `commerce`. Auf der ARM64-VM laufen sechs Dienste mit eigenen Volumes. Die Versionen stehen in [compose.yaml](../compose.yaml). Auth und Hub verwenden lokal gebaute Images aus den Stammprojekten. Das CMS-Image ist auf einen Commit festgelegt. Die Dienste greifen auf kein Volume des Entwicklungsservers zu.
+Der Uncloud-Kontext heißt `commerce`. Auf der ARM64-VM laufen sechs Dienste mit eigenen Volumes. [compose.yaml](../compose.yaml) enthält die Startversionen. Die aktiven Images zeigt `uc -c commerce ps`. Die Images für Auth, Hub und CMS sind auf die jeweiligen Release-Commits der Stammprojekte festgelegt. Die Dienste greifen auf kein Volume des Entwicklungsservers zu.
 
 Die Zugangsdaten gehören ausschließlich in die Laufzeitumgebung. Die Variablennamen für Uncloud stehen in der Compose-Datei. Der Store-Client erhält niemals den Admin-Schlüssel. Die Shopify-App-Konfiguration liegt in [shopify.app.toml](../shopify/shopify.app.toml).
 
@@ -19,12 +19,34 @@ Wer eine interne App im Hub erstellt, erhält für diese App die Rolle `admin`. 
 
 Bei einer Übergabe oder Rollenänderung im jeweiligen Dienst neu anmelden. Der isolierte Test prüft die Übergabe, die Sperre und die Rechte im signierten PIM-Token mit zwei fiktiven Konten.
 
-## Änderungen
+## Von der Idee zur Freigabe
 
-1. In der betroffenen Rust-App `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` und `cargo test` ausführen. Die PIM-Oberfläche zusätzlich in `apps/pim/web` mit `npm ci`, `npm run lint` und `npm run build` prüfen. Den Shop mit `pnpm lint`, `pnpm typecheck` und `pnpm build` prüfen.
-2. Bei einer Backend-Änderung den einzelnen Dienst als neues ARM64-Image bauen, auf den Commerce-Host übertragen und die Version im Compose-File setzen. Vor dem Austausch einen Snapshot anlegen. Den betroffenen Dienst mit `uc -c commerce stop commerce-pim` anhalten und mit `uc -c commerce deploy --no-build -y commerce-pim` aktualisieren. Den Namen für andere Dienste anpassen. Pro lokaler Datenbank darf nur eine Instanz schreiben.
-3. Vom Repository aus `node scripts/smoke.mjs` ausführen. Mit gesetztem `STOREFRONT_KEY` werden alle 21 Collections gegen die Ausgangsdaten geprüft. Mit beiden Hook-Schlüsseln werden auch gültige und manipulierte Anfragen getestet. Das leert die Demo-Caches.
-4. Auf dem Host prüft `sh scripts/isolated/run.sh` den Zugriff mit einer eigenen Wegwerfdatenbank. Der Container hat nur Loopback. Er verwendet die laufenden Binärversionen und die öffentlichen Beispieldaten. Es werden keine echten Anmeldelinks verschickt.
+1. Im Hub einen privaten Entwurf mit Owner anlegen. Die erste UI kann lokal mit Beispieldaten entstehen.
+2. Zur Einreichung einen Branch wie `app/assortment-analysis` anlegen. Die App liegt in `apps/assortment-analysis`. Im [Pull Request](../.github/pull_request_template.md) die benötigten Rechte und die Abnahme dokumentieren.
+3. Bei lesenden Auswertungen prüfen Fachbereich und Technik das Ergebnis. Bei Schreibzugriffen oder eigenen Daten zusätzlich Rollen, Migration und Wiederherstellung prüfen. Bei externen Systemen oder personenbezogenen Daten IT und bei Bedarf Security und Datenschutz einbeziehen.
+4. Nach Review und grünen Checks mergen. Bei neuen Diensten zuerst Volume, Domain, Routing, Auth-Registrierung und Hub-Eintrag vorbereiten. Nach erfolgreichem Deployment privat aktivieren. Eine Veröffentlichung für weitere Benutzer erfordert eine eigene Freigabe im Hub.
+
+Das Deployment prüft den gemergten PR und die CI. Ein unabhängiges Vier-Augen-Review erfordert passende Branch-Regeln und eine zweite berechtigte Person. Die Hub-Oberfläche zeigt derzeit keinen Git-Status an.
+
+## Lokal prüfen
+
+- `scripts/check.sh pim` prüft eine App. Ohne Argument prüft das Skript alle Apps. Voraussetzungen sind Rust mit Clippy und rustfmt, Node 26 und pnpm 12.18.0. Der Prüfbuild der Storefront verwendet lokale Fixtures. Vercel baut mit den konfigurierten Live-Diensten.
+- `scripts/changed.sh origin/main` zeigt die betroffenen Apps. Gemeinsame Änderungen prüfen alle Apps. `scripts/ci.sh` baut auf ARM64 alle Kandidaten und testet den Stack ohne Netzwerk mit Wegwerfdatenbanken. Für lokale Teilprüfungen einen Basis-Commit übergeben. Fehlende Vergleichsimages der drei Testdienste werden beim ersten Lauf gebaut.
+- `scripts/security.sh` scannt Git-Historie und Lockfiles. `scripts/security.sh daily` prüft zusätzlich die mstack-Versionen, die drei referenzierten Images und frisch gebaute Dienste. Der Tageslauf meldet alle hohen und kritischen Befunde. Beim Image-Build blockieren hohe und kritische Befunde mit verfügbarer Korrektur. Dependabot schlägt wöchentlich Updates vor. Änderungen an kopierten Modulen müssen nach einem Diff übernommen werden.
+- `scripts/isolated/run.sh` ohne Argumente verwendet auf dem Server die laufenden Binärversionen. Der Testcontainer hat nur Loopback. Er verwendet eigene Daten und versendet keine E-Mails.
+
+## Deployment
+
+Der Merge auf `main` erzeugt für geänderte Backends ein geprüftes ARM64-Image mit der vollständigen Commit-ID. GitHub Actions hält das Artefakt sieben Tage vor. Bei Ablauf den passenden erfolgreichen Release erneut ausführen. Die Storefront läuft separat über die Git-Integration von Vercel.
+
+1. Einen sauberen aktuellen `main` verwenden. Der Operator benötigt GitHub CLI mit Leserechten, Docker, Uncloud mit dem Kontext `commerce`, Node 26 und jq. Die Compose-Variablen nur lokal bereitstellen. Für den Online-Snapshot benötigt `MSTACK_ADMIN_TOKEN` ein kurzlebiges Admin-Token für genau den betroffenen MCP-Dienst. Alternativ auf einer einzelnen VM `COMMERCE_SSH` und bei Bedarf `COMMERCE_SSH_KEY` setzen. Ohne Token stoppt der Operator damit den Dienst für eine vollständige Volume-Sicherung inklusive WAL und Medien. Das Skript vergleicht das Archiv unter `/var/backups/commerce` mit dem gestoppten Volume. Die Archive enthalten sensible Daten und müssen auf dem Host geschützt und regelmäßig bereinigt werden.
+2. `scripts/deploy.sh pim` aufrufen. Möglich sind auch `inventory` und `order`. Das Skript sucht den letzten relevanten Merge, prüft PR und Release sowie Image-ID, Revision und Architektur. Ein fehlgeschlagener Rollout lässt sich damit auch nach einem späteren unabhängigen Merge wiederholen.
+3. Vor der Bestätigung die Datenbankkompatibilität prüfen. Das Skript überträgt das Image, prüft die Sicherung und wechselt erst danach die Version. Uncloud beendet die bisherige Instanz vor dem Start der neuen. Die Unterbrechung dauert bis zum erfolgreichen Start. Pro Volume darf nur eine Instanz schreiben.
+4. Health, MCP-Schutz und öffentliche Demo-Funktionen werden ohne Hook-Schlüssel geprüft. Das Protokoll liegt auf dem jeweiligen Volume unter `/data/releases.log`. Mit gesetzten Hook-Schlüsseln kann ein manueller Lauf von `node scripts/smoke.mjs` die Demo-Caches leeren.
+
+Bei kompatiblem Datenstand und laufendem Dienst wechselt `scripts/deploy.sh pim --rollback` auf das vorherige Image. Das alte Image auf dem Host behalten. Wenn der Container nicht startet, den Dienst manuell mit dem vorherigen Image aus der Operator-Ausgabe wiederherstellen. Bei inkompatiblen Migrationen Schreibzugriffe stoppen und den Datenstand vor einer Wiederherstellung prüfen. Ein automatisches Zurückspielen würde neuere Daten gefährden.
+
+Für eine eigene VM gelten dieselben Anforderungen an Uncloud, DNS, TLS und persistente Volumes. Die aktuellen Releases sind für Linux ARM64 gebaut. Eine x86-64-VM benötigt passende Images für alle sechs Dienste. Vor einem Umzug insbesondere das CMS-Image prüfen.
 
 ## Tool-Auswahl in Claude Code prüfen
 
