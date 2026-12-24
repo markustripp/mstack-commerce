@@ -17,6 +17,9 @@ services:
     environment:
       DATABASE_URL: ${AUTH_DATABASE_URL:?}
       AUTH_URL: https://commerce-auth.headcodecms.com
+      MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
       AUTH_BRAND: Commerce
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
       MSTACK_HUB_URL: https://commerce-hub.headcodecms.com

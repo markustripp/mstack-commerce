@@ -20,3 +20,4 @@ jobs:
           GHCR_TOKEN: ${{ github.token }}
         run: scripts/pull-images.sh
       - run: scripts/security.sh daily
+        if: ${{ !cancelled() }}
