@@ -125,12 +125,8 @@ log_release() {
   local line
   line="$(date -u +%FT%TZ) $previous $image $digest $backup_ref $1"
   echo "$line"
-  ssh_host bash -se -- "$state_dir" "$service" "$line" <<'REMOTE'
-set -euo pipefail
-umask 077
-mkdir -p "$1"
-printf '%s\n' "$3" >> "$1/$2.log"
-REMOTE
+  # SSH joins command arguments with spaces. Send the record unchanged on stdin.
+  printf '%s\n' "$line" | ssh_host "umask 077; cat >> '$state_dir/$service.log'"
 }
 
 trap 'log_release failed || true' ERR
