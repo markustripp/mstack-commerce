@@ -490,7 +490,7 @@ mod tests {
         assert!(
             service
                 .pim_catalog(
-                    Extension(parts.clone()),
+                    AuditParts(parts.clone()),
                     Parameters(Filter {
                         query: Some("COM0031".into())
                     })
@@ -500,7 +500,7 @@ mod tests {
         );
         assert!(
             service
-                .pim_release(Extension(parts), Parameters(request()))
+                .pim_release(AuditParts(parts), Parameters(request()))
                 .await
                 .is_err()
         );
