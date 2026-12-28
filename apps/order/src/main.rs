@@ -6,11 +6,9 @@ use anyhow::Result;
 use anyhow::{Context, ensure};
 use axum::{Router, routing::get};
 use chrono::Utc;
-use http::request::Parts;
 use rmcp::{
     ErrorData, RoleServer, ServerHandler,
     handler::server::{
-        common::Extension,
         skill_catalog::SkillCatalog,
         wrapper::{Json, Parameters},
     },
@@ -24,7 +22,7 @@ use serde_json::Value;
 use serde_json::json;
 
 use crate::kit::{
-    audit::{self, AccessKind},
+    audit::{self, AccessKind, AuditParts},
     auth::Auth,
     db::{self, Db},
     events,
@@ -127,7 +125,7 @@ impl Service {
     )]
     async fn order_report(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Filter>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "order_report", AccessKind::Read, &parts)?;
@@ -154,7 +152,7 @@ impl Service {
     )]
     async fn order_reconcile(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Window>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "order_reconcile", AccessKind::Write, &parts)?;

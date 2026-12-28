@@ -6,11 +6,9 @@ use anyhow::Result;
 use anyhow::{Context, ensure};
 use axum::{Router, routing::get};
 use chrono::Utc;
-use http::request::Parts;
 use rmcp::{
     ErrorData, RoleServer, ServerHandler,
     handler::server::{
-        common::Extension,
         skill_catalog::SkillCatalog,
         wrapper::{Json, Parameters},
     },
@@ -24,7 +22,7 @@ use serde_json::Value;
 use serde_json::json;
 
 use crate::kit::{
-    audit::{self, AccessKind},
+    audit::{self, AccessKind, AuditParts},
     auth::Auth,
     db::{self, Db},
     events,
@@ -135,7 +133,7 @@ impl Service {
     )]
     async fn pim_catalog(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Filter>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "pim_catalog", AccessKind::Read, &parts)?;
@@ -156,7 +154,7 @@ impl Service {
     )]
     async fn pim_edit(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Edit>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "pim_edit", AccessKind::Write, &parts)?;
@@ -177,7 +175,7 @@ impl Service {
     )]
     async fn pim_release(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Release>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "pim_release", AccessKind::Admin, &parts)?;
@@ -198,7 +196,7 @@ impl Service {
     )]
     async fn pim_category(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Move>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "pim_category", AccessKind::Admin, &parts)?;

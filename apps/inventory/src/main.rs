@@ -6,11 +6,9 @@ use anyhow::Result;
 use anyhow::{Context, ensure};
 use axum::{Router, routing::get};
 use chrono::Utc;
-use http::request::Parts;
 use rmcp::{
     ErrorData, RoleServer, ServerHandler,
     handler::server::{
-        common::Extension,
         skill_catalog::SkillCatalog,
         wrapper::{Json, Parameters},
     },
@@ -24,7 +22,7 @@ use serde_json::Value;
 use serde_json::json;
 
 use crate::kit::{
-    audit::{self, AccessKind},
+    audit::{self, AccessKind, AuditParts},
     auth::Auth,
     db::{self, Db},
     events,
@@ -134,7 +132,7 @@ impl Service {
     )]
     async fn inventory_stock(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Filter>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "inventory_stock", AccessKind::Read, &parts)?;
@@ -155,7 +153,7 @@ impl Service {
     )]
     async fn inventory_reserve(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Hold>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "inventory_reserve", AccessKind::Write, &parts)?;
@@ -176,7 +174,7 @@ impl Service {
     )]
     async fn inventory_release(
         &self,
-        Extension(parts): Extension<Parts>,
+        AuditParts(parts): AuditParts,
         Parameters(input): Parameters<Reference>,
     ) -> Result<Json<Value>, ErrorData> {
         let (_, call) = audit::begin(SERVICE_NAME, "inventory_release", AccessKind::Write, &parts)?;
