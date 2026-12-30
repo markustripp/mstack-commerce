@@ -14,16 +14,10 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/app/target \
     touch src/main.rs && cargo build --locked --release && cp target/release/commerce-order /usr/local/bin/commerce-order
 
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get upgrade -y --no-install-recommends \
-  && apt-get install -y --no-install-recommends ca-certificates \
-  && rm -rf /var/lib/apt/lists/* \
-  && useradd -r -u 1001 -m mstack \
-  && mkdir -p /data /app/skills /app/web && chown -R mstack:mstack /data /app
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 COPY --from=build /usr/local/bin/commerce-order /usr/local/bin/commerce-order
-COPY --chown=mstack:mstack skills /app/skills
-USER mstack
+COPY --chown=nonroot:nonroot skills /app/skills
 WORKDIR /app
-ENV HOST=0.0.0.0 PORT=3080 MSTACK_DATA_DIR=/data MSTACK_SKILLS_DIR=/app/skills MSTACK_WEB_DIR=/app/web
+ENV HOST=0.0.0.0 PORT=3080 MSTACK_SKILLS_DIR=/app/skills MSTACK_WEB_DIR=/app/web
 EXPOSE 3080
 CMD ["commerce-order"]
