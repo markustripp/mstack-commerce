@@ -14,6 +14,11 @@ const check = (ok, message) => {
 const b64url = (buffer) => buffer.toString("base64url");
 const decode = (part) => JSON.parse(Buffer.from(part, "base64url").toString());
 
+// One OAuth client and login session per user. Each connection still obtains
+// a fresh, audience-specific token so role changes are tested on every grant.
+let client;
+const sessions = new Map();
+
 async function connect(port, who = email) {
   const mcpUrl = "http://localhost:" + port + "/mcp";
   const challenge = await step("challenge", () => fetch(mcpUrl, { method: "POST", body: "{}" }));
@@ -35,10 +40,10 @@ async function connect(port, who = email) {
       r.json(),
     ),
   );
-  check(server.issuer === issuer.href, `issuer ${server.issuer}`);
+  check(issuer.href === "http://localhost:3121/api/auth" && server.issuer === issuer.href, `issuer ${server.issuer}`);
 
   // 2. Dynamic Client Registration (DCR).
-  const client = await step("register", () =>
+  client ??= await step("register", () =>
     fetch(server.registration_endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -63,8 +68,8 @@ async function connect(port, who = email) {
     });
 
   async function signIn(accountEmail, label) {
-    let cookie = "";
-    {
+    let cookie = sessions.get(accountEmail);
+    if (!cookie) {
       const beforeLen = readFileSync(authLogFile, "utf8").length;
       const sent = await step(`${label} magic-link`, () =>
         post("/sign-in/magic-link", { email: accountEmail, callbackURL: "/" }),
@@ -89,6 +94,7 @@ async function connect(port, who = email) {
         .map((c) => c.split(";")[0])
         .join("; ");
       check(cookie, `signed in via magic link as ${accountEmail}`);
+      sessions.set(accountEmail, cookie);
     }
     const verifier = b64url(randomBytes(32));
     const authorize = new URL(server.authorization_endpoint);
