@@ -16,6 +16,7 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: ${AUTH_DATABASE_URL:?}
+      AUTH_TRUST_PROXY: "true"
       AUTH_URL: https://commerce-auth.headcodecms.com
       MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
       MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
