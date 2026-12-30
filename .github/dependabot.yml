@@ -8,7 +8,7 @@ updates:
     schedule: {interval: weekly}
   - package-ecosystem: docker
     directories: ["/apps/*"]
-    schedule: {interval: weekly}
+    schedule: {interval: daily}
   - package-ecosystem: github-actions
     directory: "/"
     schedule: {interval: weekly}
