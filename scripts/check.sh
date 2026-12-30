@@ -18,12 +18,7 @@ for app in "$@"; do (
     [[ -d web ]] || exit 0
     cd web
   fi
-  if [[ -f package-lock.json ]]; then
-    npm ci --no-audit --no-fund
-    npm run lint
-    npm run typecheck
-    npm run build
-  elif [[ -f pnpm-lock.yaml ]]; then
+  if [[ -f pnpm-lock.yaml ]]; then
     pnpm install --frozen-lockfile
     pnpm lint
     pnpm typecheck

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ${1:-} == image ]]; then
-  exec bash .github/scan.sh "${2:?image required}" --ignore-unfixed
+  exec bash .github/scan.sh "${2:?image required}"
 fi
 status=0
 docker run --network none --rm -v "$PWD:/src:ro" -w /src \
